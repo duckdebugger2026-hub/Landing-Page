@@ -1,4 +1,4 @@
-// The animated coach from the gym demo (public/demos/gym/figure.js), as a module.
+// The animated coach from the gym-website-demo project (its figure.js), as a module.
 // Each rig is two key poses, `top` (t = 0) and `bottom` (t = 1); callers blend
 // between them. Colours come from the .fig rules in src/index.css.
 
