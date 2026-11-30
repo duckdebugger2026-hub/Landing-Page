@@ -265,7 +265,7 @@
       )
       .join("");
     $("[data-footer]").innerHTML =
-      `<div class="wrap footer-row"><a class="brand" href="index.html">${brand}</a><ul class="socials">${social}</ul><p>© ${cfg.year} ${esc(cfg.gym.name)}</p></div>`;
+      `<div class="wrap footer-row"><a class="brand" href="index.html">${brand}</a><ul class="socials">${social}</ul><p>© ${cfg.year} ${esc(cfg.gym.name)}</p><a class="staff-link" href="admin.html">Staff login</a></div>`;
   }
   function initHeader() {
     const header = $(".site-header"),

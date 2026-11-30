@@ -86,6 +86,7 @@ export const demoPages = [
   { label: "Book a class", file: "book.html" },
   { label: "Exercises", file: "exercises.html" },
   { label: "Nutrition", file: "diet.html" },
+  { label: "Staff panel", file: "admin.html" },
 ]
 
 // Lifts the hero coach cycles through. Tempo is lower-pause-lift-pause, in seconds.
