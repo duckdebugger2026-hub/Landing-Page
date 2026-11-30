@@ -2,10 +2,13 @@ import { useEffect, useState } from "react"
 import { Accordion } from "@base-ui/react/accordion"
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   BadgeIndianRupeeIcon,
   CalendarCheckIcon,
   DumbbellIcon,
-  ExternalLinkIcon,
+  ImagesIcon,
+  LayoutDashboardIcon,
+  MonitorSmartphoneIcon,
   PlusIcon,
   SaladIcon,
 } from "lucide-react"
@@ -19,7 +22,7 @@ import Header from "@/components/layout/Header"
 import Contact from "@/components/sections/Contact"
 import Pricing from "@/components/sections/Pricing"
 import SectionHeading, { Eyebrow } from "@/components/sections/SectionHeading"
-import { coachMoves, demoBase, demoPages, gymAddons, gymFaqs, gymFeatures, gymPackages } from "@/data/gym"
+import { coachMoves, demoLinks, demoUrl, gymAddons, gymFaqs, gymFeatures, gymPackages } from "@/data/gym"
 import { site } from "@/data/site"
 import { useScrollTone } from "@/hooks/useScrollTone"
 import { cn } from "@/lib/utils"
@@ -37,7 +40,10 @@ const icons = {
   dumbbell: DumbbellIcon,
   salad: SaladIcon,
   rupee: BadgeIndianRupeeIcon,
+  images: ImagesIcon,
+  panel: LayoutDashboardIcon,
 }
+const demoIcons = [MonitorSmartphoneIcon, LayoutDashboardIcon]
 
 function Hero() {
   return (
@@ -50,15 +56,21 @@ function Hero() {
           </h1>
           <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
             Members check the timetable, book a spot and learn proper form from an animated coach, all from
-            their phone. You get every booking in your own Google Sheet.
+            their phone. You take attendance, track fees and send WhatsApp reminders from one staff panel.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#pricing" className={cn(buttonVariants(), "h-11 rounded-full px-6")}>
               See gym packages
               <ArrowRightIcon />
             </a>
-            <a href="#demo" className={cn(buttonVariants({ variant: "outline" }), "h-11 rounded-full bg-surface px-6")}>
+            <a
+              href={demoUrl + demoLinks[0].file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline" }), "h-11 rounded-full bg-surface px-6")}
+            >
               Try the live demo
+              <ArrowUpRightIcon />
             </a>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
@@ -81,15 +93,20 @@ function Features() {
         title={<>Built for how <Em>gyms</Em> actually run</>}
         intro="Fewer calls to the front desk about timings and prices, and a reason for members to open your site every week."
       />
-      <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {gymFeatures.map((f, i) => {
           const Icon = icons[f.icon]
           return (
-            <Reveal key={f.title} delay={i * 100} className="h-full">
+            <Reveal key={f.title} delay={(i % 3) * 100} className="h-full">
               <article className="h-full rounded-2xl border border-border bg-surface p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <span className="grid size-11 place-items-center rounded-xl bg-haldi text-plum">
-                  <Icon className="size-5" />
-                </span>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid size-11 place-items-center rounded-xl bg-haldi text-plum">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="rounded-full border border-border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+                    {f.tier === "Gym Starter" ? "All packages" : `From ${f.tier}`}
+                  </span>
+                </div>
                 <h3 className="mt-5 text-xl text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-pretty text-muted-foreground">{f.body}</p>
               </article>
@@ -102,59 +119,41 @@ function Features() {
 }
 
 function Demo() {
-  const [page, setPage] = useState(demoPages[0])
-  const url = demoBase + page.file
   return (
     <section id="demo" data-tone="lilac" className="px-4 py-20 sm:px-6 sm:py-28">
       <SectionHeading
         eyebrow="Live demo"
-        title={<>Click around a <Em>real gym site</Em></>}
-        intro="This is a working demo for a made-up gym. Book a class, open an exercise to watch the coach, or work out your calories."
+        title={<>Try a <Em>real gym site</Em></>}
+        intro="A working demo for a made-up gym. Book a class, watch the exercise coach, browse the gallery, then sign in to the staff panel as the owner or a trainer."
       />
-      <Reveal delay={100} className="mx-auto mt-12 max-w-6xl">
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-plum/10 dark:shadow-black/40">
-          <div className="flex flex-wrap items-center gap-3 border-b border-border px-3 py-2.5 sm:px-4">
-            <span aria-hidden className="hidden gap-1.5 sm:flex">
-              <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="size-2.5 rounded-full bg-[#febc2e]" />
-              <span className="size-2.5 rounded-full bg-[#28c840]" />
-            </span>
-            <div role="tablist" aria-label="Demo pages" className="flex flex-1 flex-wrap gap-1.5">
-              {demoPages.map((p) => (
-                <button
-                  key={p.file}
-                  type="button"
-                  role="tab"
-                  aria-selected={p === page}
-                  onClick={() => setPage(p)}
-                  className={cn(
-                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm",
-                    p === page ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-glow/40 hover:text-ink"
-                  )}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-ink sm:text-sm"
-            >
-              Open full screen
-              <ExternalLinkIcon className="size-3.5" />
-            </a>
-          </div>
-          <iframe
-            key={url}
-            src={url}
-            title={`Gym website demo: ${page.label}`}
-            loading="lazy"
-            className="block h-[620px] w-full bg-white sm:h-[720px]"
-          />
-        </div>
-      </Reveal>
+      <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
+        {demoLinks.map((d, i) => {
+          const Icon = demoIcons[i] || MonitorSmartphoneIcon
+          return (
+            <Reveal key={d.file} delay={i * 120} className="h-full">
+              <a
+                href={demoUrl + d.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-xl"
+              >
+                <span className="grid size-12 place-items-center rounded-xl bg-[#0e1630] text-[#f5c518]">
+                  <Icon className="size-6" />
+                </span>
+                <h3 className="mt-6 text-2xl text-ink">{d.label}</h3>
+                <p className="mt-2 flex-1 text-[15px] text-pretty text-muted-foreground">{d.detail}</p>
+                <span className={cn(buttonVariants(), "mt-6 h-11 w-fit rounded-full px-6")}>
+                  Open the demo
+                  <ArrowUpRightIcon className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </a>
+            </Reveal>
+          )
+        })}
+      </div>
+      <p className="mt-8 text-center text-sm text-muted-foreground">
+        Opens in a new tab. The demo uses sample data, and anything you change stays in your browser.
+      </p>
     </section>
   )
 }
