@@ -11,7 +11,7 @@
 
 import { businessTypes, sizes } from "@/data/estimator"
 import { gymPackages } from "@/data/gym"
-import { faqs, packages, site, steps } from "@/data/site"
+import { faqs, packages, site, staffPanel, steps } from "@/data/site"
 import { studioStatus } from "@/lib/studioHours"
 
 export const menu = ["See prices", "How long does it take?", "Get a quote", "Talk to a human"]
@@ -35,6 +35,17 @@ function packageFor(index, intro) {
 }
 
 export const topics = [
+  {
+    id: "panel",
+    words: ["admin", "admin panel", "staff panel", "dashboard", "attendance", "manage customers", "track payments", "fee reminder", "reminders", "staff login", "crm"],
+    reply: () => ({
+      text: `The ${staffPanel.name.toLowerCase()} is an add-on for any package: ${staffPanel.price}, one-time.`,
+      list: staffPanel.features,
+      after: "You can try it in our gym demo, signing in as the owner or a staff member.",
+      actions: [{ label: "See it in pricing", type: "scroll", value: "pricing" }],
+      quick: ["Get a quote", "See prices"],
+    }),
+  },
   {
     id: "gym",
     words: ["gym", "gyms", "fitness", "crossfit", "workout", "trainer", "personal training", "yoga studio", "class booking", "gym website", "my gym", "fitness studio"],

@@ -25,6 +25,7 @@ export const features = [
   { id: "gbp", label: "Google Business Profile", detail: "Show up on Google Maps and Search", price: 1500 },
   { id: "bilingual", label: "Hindi + English", detail: "Two languages with a simple switch", price: 3500 },
   { id: "blog", label: "Blog or updates", detail: "Share news, offers and results", price: 2500 },
+  { id: "panel", label: "Staff panel", detail: "Customers, payments, WhatsApp reminders and staff logins", price: 14999 },
 ]
 
 export const contentOptions = [

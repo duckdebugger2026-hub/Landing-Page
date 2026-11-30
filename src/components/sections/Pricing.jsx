@@ -1,9 +1,10 @@
 import { Link } from "react-router"
-import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, LayoutDashboardIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import Reveal from "@/components/common/Reveal"
-import { packages } from "@/data/site"
+import { demoUrl } from "@/data/gym"
+import { packages, staffPanel } from "@/data/site"
 import { cn } from "@/lib/utils"
 import SectionHeading from "./SectionHeading"
 import { Em, Mark } from "@/components/common/Type"
@@ -72,6 +73,7 @@ export default function Pricing({ items = packages, title = defaultTitle, intro 
       </div>
       {children ?? (
         <>
+          <StaffPanelAddon />
           <p className="mt-10 text-center text-sm text-white/55">
             Domain and hosting billed at actual cost. <Mark>No monthly fees.</Mark>
           </p>
@@ -97,5 +99,62 @@ export default function Pricing({ items = packages, title = defaultTitle, intro 
         </>
       )}
     </section>
+  )
+}
+
+// Hands the add-on over to the contact form, keeping whichever package is chosen.
+function addToEnquiry() {
+  window.dispatchEvent(
+    new CustomEvent("enquiry:prefill", { detail: { message: `I'd also like the ${staffPanel.name.toLowerCase()} add-on (${staffPanel.price}).` } })
+  )
+}
+
+function StaffPanelAddon() {
+  return (
+    <Reveal delay={150} className="mx-auto mt-6 max-w-5xl">
+      <div className="grid gap-6 rounded-2xl border border-marigold/40 bg-band-soft p-6 text-white md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+        <div>
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="grid size-9 place-items-center rounded-lg bg-marigold text-plum">
+              <LayoutDashboardIcon className="size-5" />
+            </span>
+            <span className="text-xl font-medium">{staffPanel.name}</span>
+            <span className="rounded-full border border-white/20 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-white/70 uppercase">
+              Add-on · any package
+            </span>
+          </p>
+          <p className="mt-3 text-sm text-white/70">{staffPanel.blurb}</p>
+          <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+            {staffPanel.features.map((f) => (
+              <li key={f} className="flex gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-marigold" />
+                <span className="text-white/85">{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-3 md:items-end md:text-right">
+          <p className="flex items-baseline gap-2 md:justify-end">
+            <span className="text-sm text-white/60">+</span>
+            <span className="text-3xl font-semibold tracking-[-0.03em] tabular-nums">{staffPanel.price}</span>
+            <span className="text-xs text-white/60">one-time</span>
+          </p>
+          <div className="flex flex-wrap gap-2 md:justify-end">
+            <a
+              href={`${demoUrl}admin.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-full border-white/25 bg-transparent text-white hover:bg-white/10 hover:text-white")}
+            >
+              See the demo
+              <ArrowUpRightIcon />
+            </a>
+            <a href="#contact" onClick={addToEnquiry} className={cn(buttonVariants(), "h-10 rounded-full bg-marigold text-plum hover:bg-marigold/90")}>
+              Add to my enquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </Reveal>
   )
 }

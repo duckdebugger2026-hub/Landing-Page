@@ -165,6 +165,15 @@ export const packages = [
   },
 ]
 
+// Optional add-on for any package, shown under the pricing cards and in the
+// estimator. The demo link opens the staff panel from the gym demo.
+export const staffPanel = {
+  name: "Staff panel",
+  price: "₹14,999",
+  blurb: "Run the business from one screen, with a login for every staff member.",
+  features: ["Customer list and visits", "Payments and dues", "One-tap WhatsApp reminders", "Owner and staff logins"],
+}
+
 export const steps = [
   {
     title: "Say hello",
@@ -237,6 +246,11 @@ export const faqs = [
     topic: "Features",
     q: "Can customers book or order on WhatsApp?",
     a: "Yes. Booking, ordering and enquiry buttons open WhatsApp with a message already written, so customers reach you in one tap and you reply from the app you already use.",
+  },
+  {
+    topic: "Features",
+    q: "Can I manage customers and payments from the website?",
+    a: "Yes, with the staff panel add-on for ₹14,999 on any package. You get a customer list with visits, payments and dues, one-tap WhatsApp reminders, and a separate login for each staff member. Try it in our gym demo.",
   },
   {
     topic: "Features",
