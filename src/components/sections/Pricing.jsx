@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
@@ -7,17 +8,17 @@ import { cn } from "@/lib/utils"
 import SectionHeading from "./SectionHeading"
 import { Em, Mark } from "@/components/common/Type"
 
-export default function Pricing() {
+const defaultTitle = <>Simple packages, <Em className="text-marigold">clear prices</Em></>
+const defaultIntro =
+  "Pick a starting point. Every package includes a mobile-friendly design, an enquiry form connected to Google Sheets and a WhatsApp chat button."
+
+// Other pages (like /gyms) pass their own packages, heading and footer.
+export default function Pricing({ items = packages, title = defaultTitle, intro = defaultIntro, children }) {
   return (
     <section id="pricing" data-tone="plum" className="px-4 py-20 sm:px-6 sm:py-28">
-      <SectionHeading
-        inverted
-        eyebrow="Pricing"
-        title={<>Simple packages, <Em className="text-marigold">clear prices</Em></>}
-        intro="Pick a starting point. Every package includes a mobile-friendly design, an enquiry form connected to Google Sheets and a WhatsApp chat button."
-      />
+      <SectionHeading inverted eyebrow="Pricing" title={title} intro={intro} />
       <div className="mx-auto mt-14 grid max-w-5xl items-stretch gap-5 md:grid-cols-3">
-        {packages.map((pkg, i) => (
+        {items.map((pkg, i) => (
           <Reveal key={pkg.name} delay={i * 120} className="h-full">
           <article
             className={cn(
@@ -37,6 +38,9 @@ export default function Pricing() {
               {pkg.blurb}
             </p>
             <p className="mt-6 flex items-baseline gap-2">
+              {pkg.from && (
+                <span className={cn("text-sm", pkg.popular ? "text-muted-foreground" : "text-white/60")}>from</span>
+              )}
               <span className="text-4xl font-semibold tracking-[-0.03em] tabular-nums">{pkg.price}</span>
               <span className={cn("text-xs", pkg.popular ? "text-muted-foreground" : "text-white/60")}>
                 one-time
@@ -66,18 +70,32 @@ export default function Pricing() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-10 text-center text-sm text-white/55">
-        Domain and hosting billed at actual cost. <Mark>No monthly fees.</Mark>
-      </p>
-      <p className="mt-3 text-center">
-        <a
-          href="#estimate"
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-marigold underline-offset-4 hover:underline"
-        >
-          Need something different? Build your own package
-          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </a>
-      </p>
+      {children ?? (
+        <>
+          <p className="mt-10 text-center text-sm text-white/55">
+            Domain and hosting billed at actual cost. <Mark>No monthly fees.</Mark>
+          </p>
+          <p className="mt-3 text-center">
+            <a
+              href="#estimate"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-marigold underline-offset-4 hover:underline"
+            >
+              Need something different? Build your own package
+              <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </a>
+          </p>
+          <Link
+            to="/gyms"
+            className="group mx-auto mt-8 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl border border-white/15 bg-band-soft px-5 py-2.5 sm:rounded-full text-center text-sm text-white/80 transition-colors hover:border-marigold/60 hover:text-white"
+          >
+            <span className="rounded-full bg-marigold px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-plum uppercase">
+              New
+            </span>
+            Running a gym or fitness studio? See gym packages
+            <ArrowRightIcon className="size-4 text-marigold transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+        </>
+      )}
     </section>
   )
 }

@@ -201,7 +201,7 @@ export const faqs = [
   {
     topic: "Pricing",
     q: "How much does a website cost?",
-    a: "Packages start at ₹6,999 for a one-page site, ₹12,999 for up to 5 pages and ₹19,999 for up to 10 pages. Every price is fixed and agreed before we start. For something in between, the estimator builds a custom quote in a minute.",
+    a: "Packages start at ₹6,999 for a one-page site, ₹12,999 for up to 5 pages and ₹19,999 for up to 10 pages. Every price is fixed and agreed before we start. For something in between, the estimator builds a custom quote in a minute. Gym websites, with class booking and an exercise library, have their own packages from ₹14,999.",
   },
   {
     topic: "Pricing",

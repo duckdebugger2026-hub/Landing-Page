@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-config-url="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exercise library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <noscript
+      ><style>
+        body.is-loading {
+          visibility: visible;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="is-loading" data-page="exercises">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" data-header></header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="wrap">
+          <h1 data-page-title></h1>
+          <p class="lede" data-page-intro></p>
+        </div>
+      </section>
+      <div class="floor" aria-hidden="true"></div>
+
+      <div class="ex-tools">
+        <div class="wrap">
+          <div class="ex-row">
+            <label class="vh" for="ex-search">Search exercises</label>
+            <input
+              class="search"
+              id="ex-search"
+              type="search"
+              placeholder="Search exercises"
+              autocomplete="off"
+            />
+            <label class="vh" for="ex-equip">Equipment</label>
+            <select class="sel" id="ex-equip"></select>
+            <label class="vh" for="ex-level">Level</label>
+            <select class="sel" id="ex-level"></select>
+          </div>
+          <div
+            class="filters muscles"
+            id="ex-muscles"
+            aria-label="Filter by muscle group"
+          ></div>
+          <p class="count" id="ex-count" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section class="sec ex-list">
+        <div class="wrap">
+          <ul class="ex-grid" id="ex-grid"></ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="ex-dialog" id="ex-dialog" aria-labelledby="dlg-title">
+      <div class="dlg-head">
+        <div>
+          <p class="ex-meta" id="dlg-meta"></p>
+          <h2 id="dlg-title"></h2>
+          <div class="tags" id="dlg-tags"></div>
+        </div>
+        <button class="dlg-close" type="button" data-close aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M2 2l12 12M14 2L2 14"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <div>
+          <div class="tempo-card">
+            <div class="demo-stage">
+              <svg
+                class="fig-svg"
+                id="fig-svg"
+                viewBox="0 0 240 240"
+                role="img"
+                aria-labelledby="fig-alt"
+              >
+                <title id="fig-alt"></title>
+                <g class="fig" id="fig-stage"></g>
+              </svg>
+              <div class="demo-ctrls">
+                <button
+                  class="demo-btn"
+                  type="button"
+                  id="demo-play"
+                  aria-pressed="true"
+                >
+                  <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <rect x="2" y="1" width="3.5" height="12" rx="1" />
+                    <rect x="8.5" y="1" width="3.5" height="12" rx="1" />
+                  </svg>
+                  <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                    <path d="M3 1.5v11l9.5-5.5z" />
+                  </svg>
+                  <span id="demo-play-lbl">Pause</span>
+                </button>
+                <button
+                  class="demo-btn"
+                  type="button"
+                  id="demo-slow"
+                  aria-pressed="false"
+                >
+                  Slow motion
+                </button>
+              </div>
+            </div>
+            <p class="tempo-phase" id="tempo-phase"></p>
+            <div class="tempo-track" id="tempo-track"></div>
+            <p class="tempo-caption" id="tempo-caption"></p>
+          </div>
+          <div class="video" id="dlg-video" hidden></div>
+        </div>
+        <div class="dlg-text">
+          <h3>How to do it</h3>
+          <ol class="steps-list" id="dlg-steps"></ol>
+          <h3>Do this</h3>
+          <ul class="cue-list" id="dlg-cues"></ul>
+          <h3>Avoid this</h3>
+          <ul class="miss-list" id="dlg-miss"></ul>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-line" type="button" data-step-ex="-1">
+          Previous exercise
+        </button>
+        <button class="btn btn-line" type="button" data-step-ex="1">
+          Next exercise
+        </button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer dark" data-footer></footer>
+    <script src="config.js"></script>
+    <script src="figure.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

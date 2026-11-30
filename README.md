@@ -26,6 +26,13 @@ Also update the page title, description and business details in **`index.html`**
 (used by Google and by link previews on WhatsApp and Instagram), and the domain in
 `public/robots.txt` and `public/sitemap.xml`.
 
+The **`/gyms`** page (`src/pages/Gyms.jsx`) pitches gym websites. Its packages,
+add-ons, features and FAQs are in **`src/data/gym.js`**. It embeds the working
+gym demo from **`public/demos/gym/`**, a copy of the separate gym-website-demo
+project; copy it over again when that project changes. The hero's animated
+coach uses `src/lib/exerciseFigure.js`, a module version of the demo's
+`figure.js`, with its colours in the `.fig` rules at the end of `src/index.css`.
+
 Estimator prices (pages, features, rush delivery, care plan) are in
 **`src/data/estimator.js`**. The live preview's sample copy for each business
 type, and its colour palettes, are in **`src/data/previewPresets.js`**. The DM

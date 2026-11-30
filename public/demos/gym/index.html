@@ -1,0 +1,2912 @@
+<!doctype html>
+<html lang="en" data-config-url="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gym</title>
+    <meta name="description" content="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    />
+    <noscript
+      ><style>
+        body.is-loading {
+          visibility: visible;
+        }
+      </style></noscript
+    >
+    <style>
+      :root {
+        --blue: #1e46b4;
+        --red: #e0322b;
+        --yellow: #f5c518;
+        --green: #1f9a55;
+        --ink: #0e1630;
+        --chalk: #f1f2ef;
+        --muted: #4b5573;
+        --rule: rgba(14, 22, 48, 0.14);
+        --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+        --body:
+          "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        --wrap: 1280px;
+        --pad: clamp(20px, 4vw, 56px);
+        --sec: clamp(80px, 10vw, 144px);
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      address,
+      fieldset,
+      table,
+      figure {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font: 400 17px/1.55 var(--body);
+        color: var(--ink);
+        background: var(--chalk);
+        -webkit-font-smoothing: antialiased;
+      }
+      body.is-loading {
+        visibility: hidden;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+        text-decoration-thickness: 1px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+      }
+      fieldset {
+        border: 0;
+        min-width: 0;
+      }
+      address {
+        font-style: normal;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 800;
+        line-height: 0.92;
+      }
+      h2 {
+        font-size: clamp(44px, 5.8vw, 84px);
+      }
+      h3 {
+        font-size: clamp(26px, 2.4vw, 32px);
+        line-height: 1;
+      }
+      .wrap {
+        width: 100%;
+        max-width: var(--wrap);
+        margin-inline: auto;
+        padding-inline: var(--pad);
+      }
+      .vh {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .dark :focus-visible,
+      .is-featured :focus-visible {
+        outline-color: var(--yellow);
+      }
+      .sec-yellow :focus-visible {
+        outline-color: var(--ink);
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 100;
+        padding: 10px 16px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 6px;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .lede {
+        margin-top: 20px;
+        max-width: 44ch;
+        font-size: clamp(17px, 1.35vw, 19px);
+        color: var(--muted);
+      }
+      .link {
+        font-weight: 600;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 24px;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s,
+          color 0.15s,
+          border-color 0.15s,
+          transform 0.1s;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .btn-blue:hover {
+        background: #17399a;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-ink:hover {
+        background: #22305c;
+      }
+      .btn-yellow {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .btn-yellow:hover {
+        background: #ffd53d;
+      }
+      .btn-line {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .btn-line:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn[disabled] {
+        opacity: 0.6;
+        cursor: progress;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--chalk);
+        transition: box-shadow 0.2s;
+      }
+      .site-header.is-scrolled {
+        box-shadow: 0 1px 0 var(--rule);
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 3vw, 40px);
+        height: 72px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: 27px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .brand img {
+        height: 40px;
+        width: auto;
+      }
+      .brand-mark {
+        flex: none;
+      }
+      .brand-mark .o {
+        fill: var(--red);
+      }
+      .brand-mark .i {
+        fill: none;
+        stroke: rgba(0, 0, 0, 0.22);
+        stroke-width: 2;
+      }
+      .brand-mark .h {
+        fill: var(--chalk);
+      }
+      .nav {
+        display: flex;
+        gap: clamp(16px, 2.2vw, 32px);
+        margin-left: auto;
+      }
+      .nav a {
+        position: relative;
+        padding: 8px 0;
+        font-weight: 500;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        height: 2px;
+        background: var(--blue);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s var(--ease);
+      }
+      .nav a:hover::after {
+        transform: scaleX(1);
+      }
+      .header-cta {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 15px;
+      }
+      .menu-btn {
+        display: none;
+        position: relative;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+      }
+      .menu-btn i {
+        position: absolute;
+        left: 11px;
+        right: 11px;
+        height: 2px;
+        background: var(--ink);
+        transition: transform 0.25s var(--ease);
+      }
+      .menu-btn i:first-of-type {
+        top: 17px;
+      }
+      .menu-btn i:last-of-type {
+        top: 25px;
+      }
+      .nav-open .menu-btn i:first-of-type {
+        transform: translateY(4px) rotate(45deg);
+      }
+      .nav-open .menu-btn i:last-of-type {
+        transform: translateY(-4px) rotate(-45deg);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--chalk);
+      }
+      .hero-top {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 28px clamp(32px, 5vw, 80px);
+        align-items: end;
+        padding-top: clamp(36px, 6vw, 88px);
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: clamp(20px, 3vw, 32px);
+        padding: 7px 14px 7px 12px;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .status:not(.is-closed) .status-dot {
+        animation: pulse 2.4s ease-out infinite;
+      }
+      .status.is-closed .status-dot {
+        background: var(--red);
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(31, 154, 85, 0.55);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 9px rgba(31, 154, 85, 0);
+        }
+      }
+      .hero h1 {
+        font-size: clamp(44px, 7.6vw, 108px);
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.005em;
+      }
+      .hero h1 .line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+        margin-bottom: -0.08em;
+      }
+      .hero h1 .line > span {
+        display: block;
+        transform: translateY(105%);
+        transition: transform 1s var(--ease);
+      }
+      .hero h1 .line:nth-child(2) > span {
+        transition-delay: 0.08s;
+      }
+      .hero h1 .line:nth-child(3) > span {
+        transition-delay: 0.16s;
+      }
+      .hero h1 .line:nth-child(4) > span {
+        transition-delay: 0.24s;
+      }
+      .is-ready .hero h1 .line > span {
+        transform: none;
+      }
+      .status,
+      .hero-aside {
+        opacity: 0;
+        transition: opacity 0.8s 0.35s;
+      }
+      .is-ready .status,
+      .is-ready .hero-aside {
+        opacity: 1;
+      }
+      .hero-aside {
+        padding-bottom: 12px;
+      }
+      .hero-intro {
+        max-width: 40ch;
+        font-size: clamp(17px, 1.4vw, 19px);
+        color: var(--muted);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .bar-stage {
+        position: relative;
+        max-width: 1440px;
+        margin: clamp(32px, 5vw, 72px) auto 0;
+        padding-inline: clamp(0px, 2vw, 24px);
+      }
+      .readout {
+        position: absolute;
+        left: 50%;
+        top: 20%;
+        z-index: 2;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .readout-num {
+        min-width: 3.2ch;
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: clamp(40px, 4.6vw, 64px);
+        line-height: 1;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .readout-label {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .bar-hit {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .bar-hit:focus-visible {
+        outline-offset: -4px;
+      }
+      .bar-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .k25f {
+        fill: var(--red);
+      }
+      .k20f {
+        fill: var(--blue);
+      }
+      .k15f {
+        fill: var(--yellow);
+      }
+      .k10f {
+        fill: var(--green);
+      }
+      .plate .pb {
+        stroke: rgba(0, 0, 0, 0.25);
+        stroke-width: 1;
+      }
+      .floor {
+        height: clamp(24px, 3.2vw, 40px);
+        background-color: var(--ink);
+        background-image:
+          radial-gradient(
+            circle,
+            rgba(245, 197, 24, 0.85) 0 1px,
+            transparent 1.5px
+          ),
+          radial-gradient(
+            circle,
+            rgba(120, 150, 235, 0.8) 0 1px,
+            transparent 1.5px
+          ),
+          radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.35) 0 0.8px,
+            transparent 1.3px
+          );
+        background-size:
+          29px 19px,
+          23px 31px,
+          13px 11px;
+        background-position:
+          0 3px,
+          11px 9px,
+          5px 1px;
+      }
+
+      /* Plate faces */
+      .pf {
+        display: block;
+        flex: none;
+        overflow: visible;
+      }
+      .pf .ring {
+        fill: none;
+        stroke: rgba(0, 0, 0, 0.2);
+        stroke-width: 1.5;
+      }
+      .pf text {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 18px;
+        text-anchor: middle;
+      }
+      .k25 .rim {
+        fill: var(--red);
+      }
+      .k25 text {
+        fill: #fff;
+      }
+      .k20 .rim {
+        fill: var(--blue);
+      }
+      .k20 text {
+        fill: #fff;
+      }
+      .k15 .rim {
+        fill: var(--yellow);
+      }
+      .k15 text {
+        fill: var(--ink);
+      }
+      .k10 .rim {
+        fill: var(--green);
+      }
+      .k10 text {
+        fill: #fff;
+      }
+      .k5 .rim {
+        fill: #fff;
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+      .k5 text {
+        fill: var(--ink);
+      }
+      .dark .k20 .rim {
+        stroke: rgba(255, 255, 255, 0.45);
+        stroke-width: 1.5;
+      }
+
+      /* Sections */
+      .sec {
+        padding-block: var(--sec);
+      }
+      .sec-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .sec-white {
+        background: #fff;
+      }
+      .sec-yellow {
+        background: var(--yellow);
+      }
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px 64px;
+      }
+      .sec-head > .lede {
+        margin-top: 0;
+      }
+
+      /* Classes */
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 48px clamp(40px, 7vw, 112px);
+        align-items: start;
+      }
+      .split-aside {
+        position: sticky;
+        top: 112px;
+      }
+      .legend {
+        width: max-content;
+        margin-top: 32px;
+      }
+      .legend-plates {
+        display: flex;
+        gap: 8px;
+      }
+      .legend-caption {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .progs {
+        border-top: 2px solid var(--ink);
+      }
+      .prog {
+        border-bottom: 1px solid var(--rule);
+      }
+      .prog-h {
+        font: inherit;
+      }
+      .prog-head {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) auto 20px;
+        gap: 22px;
+        align-items: center;
+        width: 100%;
+        padding: 24px 0;
+        text-align: left;
+      }
+      .prog-name {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(30px, 3vw, 40px);
+        line-height: 1;
+        transition: color 0.2s;
+      }
+      .prog-head:hover .prog-name {
+        color: var(--blue);
+      }
+      .prog-sum {
+        display: block;
+        margin-top: 6px;
+        max-width: 52ch;
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .prog-len {
+        font-size: 15px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .pm {
+        position: relative;
+        width: 20px;
+        height: 20px;
+      }
+      .pm::before,
+      .pm::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        height: 2px;
+        background: currentColor;
+        transition: transform 0.3s var(--ease);
+      }
+      .pm::after {
+        transform: rotate(90deg);
+      }
+      .prog.open .pm::after {
+        transform: rotate(0deg);
+      }
+      .prog-head .pf {
+        transition: transform 0.6s var(--ease);
+      }
+      .prog.open .prog-head .pf {
+        transform: rotate(360deg);
+      }
+      .prog-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s var(--ease);
+      }
+      .prog.open .prog-body {
+        grid-template-rows: 1fr;
+      }
+      .prog-clip {
+        min-height: 0;
+        overflow: hidden;
+      }
+      .prog-inner {
+        display: grid;
+        gap: 12px;
+        max-width: 60ch;
+        padding: 0 0 28px 70px;
+      }
+      .prog-next {
+        font-weight: 600;
+      }
+      .prog-len-sm {
+        display: none;
+        color: var(--muted);
+      }
+
+      /* Timetable */
+      .tt-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px 48px;
+      }
+      .tt-next {
+        max-width: 40ch;
+        font-size: clamp(17px, 1.4vw, 19px);
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .tabs {
+        position: relative;
+        display: flex;
+        margin-top: clamp(32px, 4vw, 48px);
+        overflow-x: auto;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        flex: 1 0 88px;
+        padding: 12px 14px 16px 0;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.55);
+        transition: color 0.2s;
+      }
+      .tab:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .tab[aria-selected="true"] {
+        color: #fff;
+      }
+      .tab b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(22px, 2vw, 28px);
+        line-height: 1;
+      }
+      .tab span {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+      }
+      .tab-ind {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 3px;
+        background: var(--yellow);
+        transition:
+          transform 0.4s var(--ease),
+          width 0.4s var(--ease);
+      }
+      .slots {
+        margin-top: 8px;
+      }
+      .slot {
+        display: grid;
+        grid-template-columns: 140px 32px minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .slot-time {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(24px, 2.2vw, 30px);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .slot-prog {
+        display: block;
+        font-weight: 600;
+        font-size: 18px;
+      }
+      .slot-coach {
+        display: block;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .slot-meta {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+        text-align: right;
+        white-space: nowrap;
+      }
+      .slot.is-past {
+        opacity: 0.38;
+      }
+      .slot.is-next .slot-time,
+      .slot.is-next .slot-meta {
+        color: var(--yellow);
+      }
+      .slot.is-next .slot-meta,
+      .slot.is-live .slot-meta {
+        font-weight: 600;
+      }
+      .slot.is-live .slot-meta {
+        color: #5bd68f;
+      }
+      .slot-empty {
+        padding: 48px 0;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* Coaches */
+      .coaches {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 40px clamp(16px, 2vw, 28px);
+        margin-top: clamp(40px, 5vw, 64px);
+      }
+      .coach-photo {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        aspect-ratio: 4/5;
+        margin-bottom: 18px;
+        padding: 16px 18px;
+        overflow: hidden;
+        border-radius: 6px;
+      }
+      .coach-photo::before {
+        content: "";
+        position: absolute;
+        right: -32%;
+        top: -22%;
+        width: 92%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: clamp(14px, 2vw, 24px) solid rgba(255, 255, 255, 0.16);
+      }
+      .coach-photo img {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .coach-initials {
+        position: relative;
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: clamp(72px, 8vw, 120px);
+        line-height: 0.8;
+      }
+      .bg-red {
+        background: var(--red);
+        color: #fff;
+      }
+      .bg-blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .bg-yellow {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .bg-green {
+        background: var(--green);
+        color: #fff;
+      }
+      .coach-role {
+        margin-top: 6px;
+        font-weight: 600;
+      }
+      .coach-bio {
+        max-width: 34ch;
+        margin-top: 8px;
+        font-size: 16px;
+        color: var(--muted);
+      }
+
+      /* Membership */
+      .billing {
+        position: relative;
+        display: inline-flex;
+        padding: 4px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+      }
+      .billing button {
+        position: relative;
+        z-index: 1;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: color 0.25s;
+      }
+      .billing button[aria-pressed="true"] {
+        color: #fff;
+      }
+      .billing small {
+        margin-left: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 0.8;
+      }
+      .billing-pill {
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 0;
+        border-radius: 999px;
+        background: var(--ink);
+        transition:
+          transform 0.35s var(--ease),
+          width 0.35s var(--ease);
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: clamp(40px, 5vw, 64px);
+        border-top: 2px solid var(--ink);
+      }
+      .plan {
+        display: flex;
+        flex-direction: column;
+        padding: 32px clamp(20px, 2.6vw, 40px) 40px;
+        border-right: 1px solid var(--rule);
+      }
+      .plan:last-child {
+        border-right: 0;
+      }
+      .plan.is-featured {
+        background: var(--blue);
+        color: #fff;
+        border-right-color: transparent;
+      }
+      .plan-badge {
+        min-height: 1.5em;
+        margin-bottom: 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .is-featured .plan-badge {
+        color: var(--yellow);
+      }
+      .plan-price {
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        margin-top: 22px;
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: clamp(56px, 5.6vw, 80px);
+        line-height: 0.9;
+        font-variant-numeric: tabular-nums;
+      }
+      .plan-price .cur {
+        margin-top: 0.25em;
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 0.36em;
+      }
+      .plan-per {
+        margin-top: 8px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .is-featured .plan-per {
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .plan-list {
+        display: grid;
+        gap: 10px;
+        margin: 28px 0 36px;
+      }
+      .plan-list li {
+        position: relative;
+        padding-left: 24px;
+      }
+      .plan-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.45em;
+        width: 6px;
+        height: 13px;
+        border-radius: 2px;
+        background: currentColor;
+        opacity: 0.8;
+      }
+      .plan .btn {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+
+      /* Free session */
+      .fs-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px clamp(40px, 7vw, 112px);
+        align-items: start;
+      }
+      .sec-yellow h2 {
+        font-size: clamp(52px, 7.4vw, 112px);
+        font-weight: 900;
+        line-height: 0.86;
+      }
+      .fs-text {
+        max-width: 40ch;
+        margin-top: 24px;
+        font-size: clamp(18px, 1.5vw, 20px);
+      }
+      .fs-call {
+        margin-top: 20px;
+        font-weight: 600;
+      }
+      .form {
+        display: grid;
+        gap: 22px;
+      }
+      .field > label,
+      .field > legend {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 56px;
+        padding: 0 16px;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: #fff;
+        font-size: 17px;
+      }
+      .field select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 44px;
+        background: #fff
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230E1630' stroke-width='2'/%3E%3C/svg%3E")
+          no-repeat right 16px center;
+      }
+      .field input[aria-invalid="true"] {
+        border-color: #7a0d0d;
+        box-shadow: 0 0 0 1px #7a0d0d;
+      }
+      .err {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #7a0d0d;
+      }
+      .err:empty,
+      .fs-error:empty {
+        display: none;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        position: relative;
+      }
+      .chip input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      .chip span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background-color 0.15s,
+          color 0.15s;
+      }
+      .chip input:checked + span {
+        background: var(--ink);
+        color: #fff;
+      }
+      .chip input:focus-visible + span {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .fs-submit {
+        justify-self: start;
+        min-height: 56px;
+        padding: 0 28px;
+      }
+      .fs-plan-note {
+        padding: 12px 16px;
+        border-left: 4px solid var(--ink);
+        background: rgba(255, 255, 255, 0.55);
+        font-weight: 500;
+      }
+      .fs-error {
+        font-weight: 600;
+        color: #7a0d0d;
+      }
+      .fs-done {
+        display: grid;
+        gap: 14px;
+        justify-items: start;
+        outline: none;
+      }
+      .fs-done h3 {
+        font-size: clamp(40px, 4vw, 56px);
+      }
+      .done-plate {
+        width: 72px;
+        height: 72px;
+      }
+      .done-plate .o {
+        fill: var(--green);
+      }
+      .done-plate .i {
+        fill: none;
+        stroke: rgba(0, 0, 0, 0.2);
+        stroke-width: 1.5;
+      }
+      .done-plate path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Visit */
+      .visit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 48px clamp(40px, 6vw, 96px);
+        align-items: start;
+      }
+      .map {
+        overflow: hidden;
+        border: 2px solid var(--ink);
+        border-radius: 6px;
+        background: #e2e5ea;
+      }
+      .map iframe {
+        display: block;
+        width: 100%;
+        height: clamp(340px, 42vw, 560px);
+        border: 0;
+      }
+      .visit-info address {
+        margin-top: 24px;
+        font-size: clamp(19px, 1.6vw, 22px);
+        line-height: 1.45;
+      }
+      .directions {
+        max-width: 40ch;
+        margin-top: 12px;
+        color: var(--muted);
+      }
+      .visit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .visit-info h3 {
+        margin-top: 44px;
+      }
+      .hours {
+        width: 100%;
+        margin-top: 14px;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      .hours th,
+      .hours td {
+        padding: 11px 0;
+        border-bottom: 1px solid var(--rule);
+        font-weight: 400;
+        text-align: left;
+      }
+      .hours td {
+        text-align: right;
+      }
+      .hours .is-today th,
+      .hours .is-today td {
+        font-weight: 700;
+      }
+      .today-tag {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        vertical-align: 2px;
+      }
+      .contact-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .contact-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .contact-list span {
+        color: var(--muted);
+      }
+      .contact-list a {
+        font-weight: 600;
+      }
+
+      /* Footer */
+      .site-footer {
+        padding: 40px 0;
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 15px;
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 40px;
+      }
+      .site-footer .brand {
+        color: #fff;
+      }
+      .site-footer .brand-mark .h {
+        fill: var(--ink);
+      }
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .socials a {
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .socials a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero-top,
+        .split,
+        .fs-grid,
+        .visit-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .split-aside {
+          position: static;
+        }
+        .coaches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .plans {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .plan {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+      }
+      @media (max-width: 1080px) {
+        .menu-btn {
+          display: block;
+        }
+        .header-cta {
+          display: none;
+        }
+        .nav {
+          position: absolute;
+          top: 72px;
+          left: 0;
+          right: 0;
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          margin: 0;
+          padding: 8px var(--pad) 20px;
+          background: var(--chalk);
+          box-shadow: 0 1px 0 var(--rule);
+        }
+        .nav-open .nav {
+          display: flex;
+        }
+        .nav a {
+          padding: 14px 0;
+          font-size: 19px;
+          border-bottom: 1px solid var(--rule);
+        }
+        .nav a::after {
+          display: none;
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          font-size: 16px;
+        }
+        .readout {
+          position: static;
+          justify-content: center;
+          margin: 0 0 8px;
+          transform: none;
+        }
+        .bar-hit {
+          width: 130%;
+          margin-left: -15%;
+        }
+        .prog-head {
+          grid-template-columns: 40px minmax(0, 1fr) 20px;
+          gap: 14px;
+        }
+        .prog-head .pf {
+          width: 40px;
+          height: 40px;
+        }
+        .prog-len {
+          display: none;
+        }
+        .prog-len-sm {
+          display: block;
+        }
+        .prog-inner {
+          padding-left: 0;
+        }
+        .slot {
+          grid-template-columns: 70px 26px minmax(0, 1fr);
+          gap: 10px 14px;
+        }
+        .slot .pf {
+          width: 26px;
+          height: 26px;
+        }
+        .slot-time {
+          font-size: 20px;
+        }
+        .slot-meta {
+          grid-column: 3;
+          margin-top: -4px;
+          text-align: left;
+        }
+        .coaches {
+          gap: 32px 14px;
+        }
+        .coach h3 {
+          font-size: 24px;
+        }
+        .visit-info {
+          order: -1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation: none !important;
+        }
+        .hero h1 .line > span {
+          transform: none;
+        }
+        .status,
+        .hero-aside {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body class="is-loading">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" data-brand></a>
+        <nav class="nav" id="nav" aria-label="Main"></nav>
+        <a
+          class="btn btn-blue header-cta"
+          href="#free-session"
+          data-text="hero.primaryCta"
+        ></a>
+        <button
+          class="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span class="vh">Menu</span><i></i><i></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap hero-top">
+          <div>
+            <p class="status" id="status">
+              <span class="status-dot" aria-hidden="true"></span
+              ><span class="status-text"></span>
+            </p>
+            <h1 id="hero-title"></h1>
+          </div>
+          <div class="hero-aside">
+            <p class="hero-intro" data-text="hero.intro"></p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-blue"
+                href="#free-session"
+                data-text="hero.primaryCta"
+              ></a>
+              <a
+                class="btn btn-line"
+                href="book.html"
+                data-text="hero.secondaryCta"
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar-stage">
+          <p class="readout" aria-hidden="true">
+            <span class="readout-num" id="readout-num">165</span
+            ><span class="readout-label">kg on the bar</span>
+          </p>
+          <button
+            class="bar-hit"
+            id="bar-hit"
+            type="button"
+            aria-label="Unload and reload the barbell"
+            title="Click to reload the bar"
+          >
+            <svg
+              class="bar-svg"
+              id="bar-svg"
+              viewBox="0 0 1200 252"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7D8697" />
+                  <stop offset=".35" stop-color="#EEF0F4" />
+                  <stop offset=".62" stop-color="#B7BECA" />
+                  <stop offset="1" stop-color="#666F80" />
+                </linearGradient>
+                <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#000" stop-opacity=".32" />
+                  <stop offset=".16" stop-color="#000" stop-opacity="0" />
+                  <stop offset=".48" stop-color="#fff" stop-opacity=".14" />
+                  <stop offset=".84" stop-color="#000" stop-opacity="0" />
+                  <stop offset="1" stop-color="#000" stop-opacity=".36" />
+                </linearGradient>
+                <pattern
+                  id="g-knurl"
+                  width="5"
+                  height="5"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
+                  <path
+                    d="M0 0V5M0 0H5"
+                    fill="none"
+                    stroke="#4E5666"
+                    stroke-width=".9"
+                    stroke-opacity=".55"
+                  />
+                </pattern>
+              </defs>
+              <g id="bar-lift">
+                <g id="bar-thud">
+                  <rect
+                    x="62"
+                    y="127"
+                    width="203"
+                    height="26"
+                    rx="3"
+                    fill="url(#g-steel)"
+                  />
+                  <rect
+                    x="935"
+                    y="127"
+                    width="203"
+                    height="26"
+                    rx="3"
+                    fill="url(#g-steel)"
+                  />
+                  <rect
+                    x="280"
+                    y="133"
+                    width="640"
+                    height="14"
+                    fill="url(#g-steel)"
+                  />
+                  <rect
+                    x="330"
+                    y="133"
+                    width="210"
+                    height="14"
+                    fill="url(#g-knurl)"
+                  />
+                  <rect
+                    x="660"
+                    y="133"
+                    width="210"
+                    height="14"
+                    fill="url(#g-knurl)"
+                  />
+                  <rect
+                    x="585"
+                    y="133"
+                    width="30"
+                    height="14"
+                    fill="url(#g-knurl)"
+                  />
+                  <rect
+                    x="265"
+                    y="115"
+                    width="15"
+                    height="50"
+                    rx="2"
+                    fill="url(#g-steel)"
+                  />
+                  <rect
+                    x="920"
+                    y="115"
+                    width="15"
+                    height="50"
+                    rx="2"
+                    fill="url(#g-steel)"
+                  />
+
+                  <g class="plate" data-step="0" data-side="L" data-kg="25">
+                    <rect
+                      class="pb k25f"
+                      x="233"
+                      y="32"
+                      width="32"
+                      height="220"
+                      rx="6"
+                    />
+                    <rect
+                      x="233"
+                      y="32"
+                      width="32"
+                      height="220"
+                      rx="6"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="0" data-side="R" data-kg="25">
+                    <rect
+                      class="pb k25f"
+                      x="935"
+                      y="32"
+                      width="32"
+                      height="220"
+                      rx="6"
+                    />
+                    <rect
+                      x="935"
+                      y="32"
+                      width="32"
+                      height="220"
+                      rx="6"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="1" data-side="L" data-kg="20">
+                    <rect
+                      class="pb k20f"
+                      x="207"
+                      y="32"
+                      width="26"
+                      height="220"
+                      rx="6"
+                    />
+                    <rect
+                      x="207"
+                      y="32"
+                      width="26"
+                      height="220"
+                      rx="6"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="1" data-side="R" data-kg="20">
+                    <rect
+                      class="pb k20f"
+                      x="967"
+                      y="32"
+                      width="26"
+                      height="220"
+                      rx="6"
+                    />
+                    <rect
+                      x="967"
+                      y="32"
+                      width="26"
+                      height="220"
+                      rx="6"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="2" data-side="L" data-kg="15">
+                    <rect
+                      class="pb k15f"
+                      x="187"
+                      y="32"
+                      width="20"
+                      height="220"
+                      rx="5"
+                    />
+                    <rect
+                      x="187"
+                      y="32"
+                      width="20"
+                      height="220"
+                      rx="5"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="2" data-side="R" data-kg="15">
+                    <rect
+                      class="pb k15f"
+                      x="993"
+                      y="32"
+                      width="20"
+                      height="220"
+                      rx="5"
+                    />
+                    <rect
+                      x="993"
+                      y="32"
+                      width="20"
+                      height="220"
+                      rx="5"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="3" data-side="L" data-kg="10">
+                    <rect
+                      class="pb k10f"
+                      x="172"
+                      y="32"
+                      width="15"
+                      height="220"
+                      rx="4"
+                    />
+                    <rect
+                      x="172"
+                      y="32"
+                      width="15"
+                      height="220"
+                      rx="4"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="3" data-side="R" data-kg="10">
+                    <rect
+                      class="pb k10f"
+                      x="1013"
+                      y="32"
+                      width="15"
+                      height="220"
+                      rx="4"
+                    />
+                    <rect
+                      x="1013"
+                      y="32"
+                      width="15"
+                      height="220"
+                      rx="4"
+                      fill="url(#g-rim)"
+                    />
+                  </g>
+                  <g class="plate" data-step="4" data-side="L" data-kg="2.5">
+                    <rect
+                      x="150"
+                      y="106"
+                      width="22"
+                      height="68"
+                      rx="3"
+                      fill="url(#g-steel)"
+                    />
+                    <rect
+                      x="156"
+                      y="90"
+                      width="9"
+                      height="18"
+                      rx="2"
+                      fill="url(#g-steel)"
+                    />
+                  </g>
+                  <g class="plate" data-step="4" data-side="R" data-kg="2.5">
+                    <rect
+                      x="1028"
+                      y="106"
+                      width="22"
+                      height="68"
+                      rx="3"
+                      fill="url(#g-steel)"
+                    />
+                    <rect
+                      x="1035"
+                      y="90"
+                      width="9"
+                      height="18"
+                      rx="2"
+                      fill="url(#g-steel)"
+                    />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="floor" aria-hidden="true"></div>
+      </section>
+
+      <section class="sec" id="classes">
+        <div class="wrap split">
+          <div class="split-aside">
+            <h2 data-text="sections.classesTitle"></h2>
+            <p class="lede" data-text="sections.classesIntro"></p>
+            <div class="legend" aria-hidden="true">
+              <div class="legend-plates" id="legend-plates"></div>
+              <div class="legend-caption">
+                <span>Hardest</span><span>Gentlest</span>
+              </div>
+            </div>
+          </div>
+          <ul class="progs" id="programs-list"></ul>
+        </div>
+      </section>
+
+      <section class="sec sec-ink dark" id="timetable">
+        <div class="wrap">
+          <div class="tt-head">
+            <h2 data-text="sections.timetableTitle"></h2>
+            <p class="tt-next" id="tt-next" aria-live="polite"></p>
+          </div>
+          <div
+            class="tabs"
+            id="tt-tabs"
+            role="tablist"
+            aria-label="Choose a day"
+          ></div>
+          <div id="tt-panel" role="tabpanel" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="coaches">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-text="sections.coachesTitle"></h2>
+            <p class="lede" data-text="sections.coachesIntro"></p>
+          </div>
+          <ul class="coaches" id="coach-list"></ul>
+        </div>
+      </section>
+
+      <section class="sec sec-white" id="membership">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <h2 data-text="sections.membershipTitle"></h2>
+              <p class="lede" data-text="sections.membershipIntro"></p>
+            </div>
+            <div class="billing" id="billing" aria-label="Billing period">
+              <span class="billing-pill" aria-hidden="true"></span>
+              <button type="button" data-period="monthly" aria-pressed="true">
+                Monthly
+              </button>
+              <button type="button" data-period="yearly" aria-pressed="false">
+                Yearly <small id="save-note"></small>
+              </button>
+            </div>
+          </div>
+          <div class="plans" id="plan-list"></div>
+        </div>
+      </section>
+
+      <section class="sec sec-yellow" id="free-session">
+        <div class="wrap fs-grid">
+          <div>
+            <h2 data-text="freeSession.title"></h2>
+            <p class="fs-text" data-text="freeSession.text"></p>
+            <p class="fs-call" data-if>
+              Prefer to talk? Call
+              <a data-href="links.tel" data-text="contact.phone"></a>
+            </p>
+          </div>
+          <div>
+            <form id="fs-form" class="form" novalidate>
+              <p class="fs-plan-note" id="fs-plan-note" hidden></p>
+              <div class="field">
+                <label for="fs-name">Your name</label>
+                <input
+                  id="fs-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  aria-describedby="err-name"
+                />
+                <p class="err" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label for="fs-phone">Phone number</label>
+                <input
+                  id="fs-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  aria-describedby="err-phone"
+                />
+                <p class="err" id="err-phone"></p>
+              </div>
+              <div class="field">
+                <label for="fs-program">Class you'd like to try</label>
+                <select id="fs-program" name="program"></select>
+              </div>
+              <fieldset class="field">
+                <legend>Best time for you</legend>
+                <div class="chips">
+                  <label class="chip"
+                    ><input
+                      type="radio"
+                      name="time"
+                      value="Early morning"
+                      checked
+                    /><span>Early morning</span></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="time" value="Daytime" /><span
+                      >Daytime</span
+                    ></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="time" value="Evening" /><span
+                      >Evening</span
+                    ></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="time" value="Weekend" /><span
+                      >Weekend</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <input type="hidden" name="plan" id="fs-plan" />
+              <button
+                class="btn btn-ink fs-submit"
+                type="submit"
+                data-text="freeSession.button"
+              ></button>
+              <p class="fs-error" id="fs-error" role="alert"></p>
+            </form>
+            <div class="fs-done" id="fs-done" tabindex="-1" hidden>
+              <svg class="done-plate" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="o" cx="24" cy="24" r="22.5" />
+                <circle class="i" cx="24" cy="24" r="15" />
+                <path d="M16 24.5l5.5 5.5L32.5 18" />
+              </svg>
+              <h3>Request sent.</h3>
+              <p id="fs-done-text"></p>
+              <button class="btn btn-line" type="button" id="fs-again">
+                Send another request
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="visit">
+        <div class="wrap visit-grid">
+          <div class="map">
+            <iframe
+              id="map-frame"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Map"
+            ></iframe>
+          </div>
+          <div class="visit-info">
+            <h2 data-text="sections.visitTitle"></h2>
+            <address id="address"></address>
+            <p class="directions" data-text="contact.directionsNote"></p>
+            <div class="visit-actions">
+              <a
+                class="btn btn-ink"
+                data-href="links.maps"
+                target="_blank"
+                rel="noopener"
+                >Get directions</a
+              >
+              <a
+                class="btn btn-line"
+                data-href="links.whatsapp"
+                target="_blank"
+                rel="noopener"
+                >Message on WhatsApp</a
+              >
+            </div>
+            <h3>Opening hours</h3>
+            <table class="hours" id="hours"></table>
+            <ul class="contact-list">
+              <li data-if>
+                <span>Phone</span
+                ><a data-href="links.tel" data-text="contact.phone"></a>
+              </li>
+              <li data-if>
+                <span>Email</span
+                ><a data-href="links.email" data-text="contact.email"></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer dark">
+      <div class="wrap footer-row">
+        <a class="brand" href="#top" data-brand></a>
+        <ul class="socials" id="socials"></ul>
+        <p data-tpl="© {year} {gym.name}"></p>
+      </div>
+    </footer>
+
+    <!-- All client content lives in config.js (shared by every page).
+         Set data-config-url on <html> to load overrides from your admin API. -->
+    <script src="config.js"></script>
+
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const get = (o, path) =>
+          String(path)
+            .split(".")
+            .reduce((a, k) => (a == null ? undefined : a[k]), o);
+        const esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+        const DAY_NAME = {
+          mon: "Monday",
+          tue: "Tuesday",
+          wed: "Wednesday",
+          thu: "Thursday",
+          fri: "Friday",
+          sat: "Saturday",
+          sun: "Sunday",
+        };
+        const PLATES = [25, 20, 15, 10, 5];
+        const EFFORT = {
+          25: "hardest",
+          20: "hard",
+          15: "moderate",
+          10: "steady",
+          5: "gentlest",
+        };
+        let cfg = {};
+
+        /* ---------- Config ---------- */
+        function merge(base, over) {
+          if (over === undefined) return base;
+          if (over === null || typeof over !== "object" || Array.isArray(over))
+            return over;
+          const out = {
+            ...(base && typeof base === "object" && !Array.isArray(base)
+              ? base
+              : {}),
+          };
+          for (const k of Object.keys(over)) out[k] = merge(out[k], over[k]);
+          return out;
+        }
+
+        async function loadConfig() {
+          let c = JSON.parse(JSON.stringify(window.SITE_CONFIG || {}));
+          const url = document.documentElement.dataset.configUrl;
+          if (url) {
+            try {
+              const ctrl = new AbortController();
+              const timer = setTimeout(() => ctrl.abort(), 5000);
+              const res = await fetch(url, {
+                signal: ctrl.signal,
+                headers: { Accept: "application/json" },
+              });
+              clearTimeout(timer);
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              c = merge(c, await res.json());
+            } catch (err) {
+              console.warn(
+                "[site] Remote config failed, using the built-in defaults.",
+                err,
+              );
+            }
+          }
+          return c;
+        }
+
+        function derive(c) {
+          const digits = (s) => String(s || "").replace(/[^\d+]/g, "");
+          const place =
+            c.contact.mapQuery ||
+            [c.gym.name, ...(c.contact.addressLines || [])].join(", ");
+          c.links = {
+            tel: c.contact.phone ? "tel:" + digits(c.contact.phone) : "",
+            whatsapp: c.contact.whatsapp
+              ? "https://wa.me/" + digits(c.contact.whatsapp).replace(/^\+/, "")
+              : "",
+            email: c.contact.email ? "mailto:" + c.contact.email : "",
+            maps:
+              "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent(place),
+            mapEmbed:
+              "https://www.google.com/maps?q=" +
+              encodeURIComponent(place) +
+              "&output=embed",
+          };
+          c.year = new Date().getFullYear();
+          return c;
+        }
+
+        const fill = (s) =>
+          String(s ?? "").replace(/\{([\w.]+)\}/g, (_, p) => {
+            const v = get(cfg, p);
+            return v == null ? "" : v;
+          });
+        const money = (n) =>
+          new Intl.NumberFormat(cfg.gym.locale || "en-IN", {
+            maximumFractionDigits: 0,
+          }).format(Math.round(n));
+
+        /* ---------- Time ---------- */
+        const toMin = (t) => {
+          const [h, m] = String(t).split(":").map(Number);
+          return h * 60 + (m || 0);
+        };
+        function fmtTime(t) {
+          if (cfg.gym.timeFormat === "24h") return t;
+          const [h, m] = String(t).split(":").map(Number);
+          const suffix = h >= 12 && h < 24 ? "pm" : "am";
+          const h12 = h % 12 || 12;
+          return m
+            ? `${h12}:${String(m).padStart(2, "0")} ${suffix}`
+            : `${h12} ${suffix}`;
+        }
+        const humanMins = (m) =>
+          m < 60
+            ? `${m} min`
+            : `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}`;
+        function zoned(date, opts) {
+          let fmt;
+          try {
+            fmt = new Intl.DateTimeFormat("en-GB", {
+              timeZone: cfg.gym?.timezone || undefined,
+              ...opts,
+            });
+          } catch {
+            fmt = new Intl.DateTimeFormat("en-GB", opts);
+          }
+          const parts = {};
+          fmt.formatToParts(date).forEach((p) => {
+            parts[p.type] = p.value;
+          });
+          return parts;
+        }
+        function clock() {
+          const p = zoned(new Date(), {
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          });
+          return {
+            day: p.weekday.slice(0, 3).toLowerCase(),
+            min: (Number(p.hour) % 24) * 60 + Number(p.minute),
+          };
+        }
+        const sorted = (list) =>
+          [...(list || [])].sort((a, b) => toMin(a.time) - toMin(b.time));
+        const progById = (id) =>
+          (cfg.programs || []).find((p) => p.id === id) || {
+            id,
+            name: id,
+            intensity: 15,
+            minutes: 60,
+          };
+
+        function findNext(match = () => true) {
+          const { day, min } = clock();
+          const start = DAYS.indexOf(day);
+          for (let n = 0; n <= 7; n++) {
+            const d = DAYS[(start + n) % 7];
+            for (const s of sorted(cfg.schedule?.[d]).filter(match)) {
+              if (n > 0 || toMin(s.time) > min)
+                return {
+                  n,
+                  day: d,
+                  slot: s,
+                  wait: n === 0 ? toMin(s.time) - min : null,
+                };
+            }
+          }
+          return null;
+        }
+        function whenText(hit) {
+          const at = fmtTime(hit.slot.time);
+          if (hit.n === 0) return `today at ${at}`;
+          if (hit.n === 1) return `tomorrow at ${at}`;
+          return `${hit.n === 7 ? "next " : ""}${DAY_NAME[hit.day]} at ${at}`;
+        }
+
+        /* ---------- Small helpers ---------- */
+        function plateFace(kg, size) {
+          const k = PLATES.includes(Number(kg)) ? Number(kg) : 15;
+          return `<svg class="pf k${k}" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rim" cx="24" cy="24" r="22.5"/><circle class="ring" cx="24" cy="24" r="15"/><text x="24" y="24" dy=".35em">${k}</text></svg>`;
+        }
+        function tween(el, from, to, dur, cb) {
+          const id = (el._tween = (el._tween || 0) + 1);
+          if (reduceMotion || dur <= 0) {
+            cb(to);
+            return;
+          }
+          const t0 = performance.now();
+          const step = (now) => {
+            if (el._tween !== id) return;
+            const k = Math.min(1, (now - t0) / dur);
+            cb(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        function place(el, x, w, animate) {
+          if (!animate) el.style.transition = "none";
+          el.style.width = w + "px";
+          el.style.transform = `translateX(${x}px)`;
+          if (!animate) {
+            void el.offsetWidth;
+            el.style.transition = "";
+          }
+        }
+        const initials = (name) =>
+          String(name || "")
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((w) => w[0].toUpperCase())
+            .join("");
+
+        /* ---------- Generic bindings ---------- */
+        function applyTheme() {
+          Object.entries(cfg.theme || {}).forEach(([k, v]) => {
+            if (v) document.documentElement.style.setProperty("--" + k, v);
+          });
+          document.title = fill(cfg.seo?.title || cfg.gym.name);
+          const meta = $('meta[name="description"]');
+          if (meta) meta.content = fill(cfg.seo?.description || "");
+        }
+        function bindText() {
+          $$("[data-text]").forEach((el) => {
+            el.textContent = fill(get(cfg, el.dataset.text));
+          });
+          $$("[data-tpl]").forEach((el) => {
+            el.textContent = fill(el.dataset.tpl);
+          });
+          $$("[data-href]").forEach((el) => {
+            const v = get(cfg, el.dataset.href);
+            const holder = el.closest("[data-if]") || el;
+            if (v) {
+              el.setAttribute("href", v);
+              holder.hidden = false;
+            } else holder.hidden = true;
+          });
+        }
+        function renderBrand() {
+          $$("[data-brand]").forEach((el) => {
+            el.innerHTML = cfg.gym.logo
+              ? `<img src="${esc(cfg.gym.logo)}" alt="${esc(cfg.gym.name)}">`
+              : `<svg class="brand-mark" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle class="o" cx="24" cy="24" r="22.5"/><circle class="i" cx="24" cy="24" r="14"/><circle class="h" cx="24" cy="24" r="5"/></svg><span>${esc(cfg.gym.name)}</span>`;
+          });
+          $("#nav").innerHTML = (cfg.nav || [])
+            .map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`)
+            .join("");
+        }
+
+        /* ---------- Hero ---------- */
+        function renderHero() {
+          $("#hero-title").innerHTML = fill(cfg.hero.headline)
+            .split("\n")
+            .map((l) => `<span class="line"><span>${esc(l)}</span></span>`)
+            .join("");
+        }
+        function renderStatus() {
+          const el = $("#status");
+          const { day, min } = clock();
+          const today = cfg.hours?.[day];
+          let open = false,
+            text = "Closed";
+          if (today && min >= toMin(today[0]) && min < toMin(today[1])) {
+            open = true;
+            text = `Open now, until ${fmtTime(today[1])}`;
+          } else if (today && min < toMin(today[0]))
+            text = `Closed now, opens at ${fmtTime(today[0])}`;
+          else {
+            const i = DAYS.indexOf(day);
+            for (let n = 1; n <= 7; n++) {
+              const d = DAYS[(i + n) % 7],
+                h = cfg.hours?.[d];
+              if (h) {
+                text = `Closed now, opens ${n === 1 ? "tomorrow" : DAY_NAME[d]} at ${fmtTime(h[0])}`;
+                break;
+              }
+            }
+          }
+          el.classList.toggle("is-closed", !open);
+          $(".status-text", el).textContent = text;
+        }
+
+        /* ---------- Barbell motion ---------- */
+        const Bar = {
+          steps: [],
+          total: 20,
+          full: 20,
+          busy: false,
+          ready: false,
+          gen: 0,
+          init() {
+            this.lift = $("#bar-lift");
+            this.thudEl = $("#bar-thud");
+            this.num = $("#readout-num");
+            if (!this.lift) return;
+            $$("#bar-svg [data-step]").forEach((el) => {
+              const i = Number(el.dataset.step);
+              (this.steps[i] = this.steps[i] || []).push(el);
+            });
+            this.full = this.steps
+              .flat()
+              .reduce((sum, el) => sum + Number(el.dataset.kg), 20);
+            $("#bar-hit").addEventListener("click", () => this.reload());
+            this.initLift();
+            this.ready = true;
+          },
+          show(v) {
+            this.num.textContent = Number.isInteger(v)
+              ? String(v)
+              : v.toFixed(1);
+          },
+          add(kg) {
+            const from = this.total;
+            this.total = Math.round((this.total + kg) * 2) / 2;
+            tween(this.num, from, this.total, 260, (v) =>
+              this.show(Math.round(v * 2) / 2),
+            );
+          },
+          thud() {
+            this.thudEl.animate(
+              [
+                { transform: "translateY(0)" },
+                { transform: "translateY(-3px)" },
+                { transform: "translateY(0)" },
+              ],
+              { duration: 220, easing: "ease-out" },
+            );
+          },
+          async load(delay = 0) {
+            if (!this.ready) return;
+            const gen = ++this.gen;
+            this.steps
+              .flat()
+              .forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+            if (reduceMotion) {
+              this.total = this.full;
+              this.show(this.full);
+              return;
+            }
+            this.busy = true;
+            this.total = 20;
+            this.show(20);
+            const D = 620,
+              IMPACT = 0.7;
+            let end = 0;
+            this.steps.forEach((group, i) =>
+              group.forEach((el, j) => {
+                const dir = el.dataset.side === "L" ? -1 : 1;
+                const start = delay + i * 380 + j * 120;
+                el.animate(
+                  [
+                    {
+                      transform: `translateX(${dir * 380}px)`,
+                      opacity: 0,
+                      easing: "cubic-bezier(.25,.7,.45,1)",
+                    },
+                    {
+                      transform: "translateX(0)",
+                      opacity: 1,
+                      offset: IMPACT,
+                      easing: "ease-out",
+                    },
+                    {
+                      transform: `translateX(${dir * 6}px)`,
+                      opacity: 1,
+                      offset: 0.85,
+                      easing: "ease-in-out",
+                    },
+                    { transform: "translateX(0)", opacity: 1 },
+                  ],
+                  { duration: D, delay: start, fill: "backwards" },
+                );
+                setTimeout(
+                  () => {
+                    if (gen === this.gen) {
+                      this.add(Number(el.dataset.kg));
+                      this.thud();
+                    }
+                  },
+                  start + D * IMPACT,
+                );
+                end = Math.max(end, start + D);
+              }),
+            );
+            await sleep(end);
+            if (gen === this.gen) this.busy = false;
+          },
+          async strip() {
+            const gen = ++this.gen;
+            let end = 0;
+            [...this.steps].reverse().forEach((group, i) =>
+              group.forEach((el, j) => {
+                const dir = el.dataset.side === "L" ? -1 : 1;
+                const delay = i * 90 + j * 40;
+                el.animate(
+                  [
+                    { transform: "translateX(0)", opacity: 1 },
+                    { transform: `translateX(${dir * 380}px)`, opacity: 0 },
+                  ],
+                  {
+                    duration: 360,
+                    delay,
+                    easing: "cubic-bezier(.55,0,.8,.3)",
+                    fill: "forwards",
+                  },
+                );
+                setTimeout(() => {
+                  if (gen === this.gen) this.add(-Number(el.dataset.kg));
+                }, delay + 200);
+                end = Math.max(end, delay + 360);
+              }),
+            );
+            await sleep(end);
+          },
+          async reload() {
+            if (this.busy || reduceMotion || !this.ready) return;
+            this.busy = true;
+            await this.strip();
+            await this.load(120);
+          },
+          initLift() {
+            if (reduceMotion) return;
+            const hero = $(".hero");
+            let queued = false;
+            const update = () => {
+              queued = false;
+              const r = hero.getBoundingClientRect();
+              const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.55)));
+              const e = p * p * (3 - 2 * p);
+              this.lift.style.transform = `translateY(${(-e * 90).toFixed(2)}px)`;
+            };
+            addEventListener(
+              "scroll",
+              () => {
+                if (!queued) {
+                  queued = true;
+                  requestAnimationFrame(update);
+                }
+              },
+              { passive: true },
+            );
+            update();
+          },
+        };
+
+        /* ---------- Classes ---------- */
+        function renderPrograms() {
+          $("#legend-plates").innerHTML = PLATES.map((k) =>
+            plateFace(k, 40),
+          ).join("");
+          const list = $("#programs-list");
+          list.innerHTML = (cfg.programs || [])
+            .map((p) => {
+              const id = "prog-" + String(p.id).replace(/[^\w-]/g, "");
+              return `<li class="prog">
+        <h3 class="prog-h"><button class="prog-head" type="button" aria-expanded="false" aria-controls="${id}">
+          ${plateFace(p.intensity, 48)}
+          <span class="prog-text"><span class="prog-name">${esc(p.name)}</span><span class="prog-sum">${esc(p.summary)}</span><span class="vh">Effort: ${EFFORT[p.intensity] || "moderate"}.</span></span>
+          <span class="prog-len">${esc(p.minutes)} min</span>
+          <span class="pm" aria-hidden="true"></span>
+        </button></h3>
+        <div class="prog-body" id="${id}" inert><div class="prog-clip"><div class="prog-inner">
+          <p class="prog-len-sm">${esc(p.minutes)}-minute class</p>
+          <p>${esc(p.details)}</p>
+          <p class="prog-next" data-next="${esc(p.id)}"></p>
+          <a class="link" href="book.html?class=${encodeURIComponent(p.id)}">Book this class</a>
+        </div></div></div>
+      </li>`;
+            })
+            .join("");
+          list.addEventListener("click", (e) => {
+            const btn = e.target.closest(".prog-head");
+            if (!btn) return;
+            const item = btn.closest(".prog");
+            const open = !item.classList.contains("open");
+            item.classList.toggle("open", open);
+            btn.setAttribute("aria-expanded", String(open));
+            $(".prog-body", item).inert = !open;
+          });
+        }
+        function renderProgramNext() {
+          $$("[data-next]").forEach((el) => {
+            const hit = findNext((s) => s.program === el.dataset.next);
+            el.textContent = hit
+              ? `Next class: ${whenText(hit)} with ${hit.slot.coach}.`
+              : "Not on the timetable this week.";
+          });
+        }
+
+        /* ---------- Timetable ---------- */
+        let days = [],
+          dayIndex = 0;
+        function buildDays() {
+          days = [];
+          const now = Date.now();
+          for (let i = 0; i < 7; i++) {
+            const p = zoned(new Date(now + i * 864e5), {
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+            });
+            days.push({
+              key: p.weekday.slice(0, 3).toLowerCase(),
+              label: i === 0 ? "Today" : p.weekday.slice(0, 3),
+              date: `${p.day} ${p.month}`,
+            });
+          }
+        }
+        function renderTabs() {
+          const tabs = $("#tt-tabs");
+          tabs.innerHTML =
+            days
+              .map(
+                (d, i) =>
+                  `<button class="tab" type="button" role="tab" id="tab-${i}" aria-controls="tt-panel" aria-selected="false" tabindex="-1" data-i="${i}"><b>${esc(d.label)}</b><span>${esc(d.date)}</span></button>`,
+              )
+              .join("") + '<span class="tab-ind" aria-hidden="true"></span>';
+          tabs.addEventListener("click", (e) => {
+            const b = e.target.closest(".tab");
+            if (b) selectDay(Number(b.dataset.i), true);
+          });
+          tabs.addEventListener("keydown", (e) => {
+            let i = dayIndex;
+            if (e.key === "ArrowRight") i = (dayIndex + 1) % days.length;
+            else if (e.key === "ArrowLeft")
+              i = (dayIndex - 1 + days.length) % days.length;
+            else if (e.key === "Home") i = 0;
+            else if (e.key === "End") i = days.length - 1;
+            else return;
+            e.preventDefault();
+            selectDay(i, true);
+            $("#tab-" + i).focus();
+          });
+        }
+        function selectDay(i, animate) {
+          dayIndex = i;
+          $$("#tt-tabs .tab").forEach((b, j) => {
+            b.setAttribute("aria-selected", String(j === i));
+            b.tabIndex = j === i ? 0 : -1;
+          });
+          $("#tt-panel").setAttribute("aria-labelledby", "tab-" + i);
+          moveTabIndicator(animate);
+          const tabs = $("#tt-tabs"),
+            b = $("#tab-" + i);
+          if (animate && b && tabs.scrollWidth > tabs.clientWidth)
+            tabs.scrollTo({
+              left: Math.max(0, b.offsetLeft - 24),
+              behavior: reduceMotion ? "auto" : "smooth",
+            });
+          renderSlots(animate);
+        }
+        function moveTabIndicator(animate) {
+          const b = $("#tab-" + dayIndex),
+            ind = $("#tt-tabs .tab-ind");
+          if (b && ind) place(ind, b.offsetLeft, b.offsetWidth, animate);
+        }
+        function renderSlots(animate) {
+          const d = days[dayIndex];
+          if (!d) return;
+          const panel = $("#tt-panel");
+          const slots = sorted(cfg.schedule?.[d.key]);
+          if (!slots.length) {
+            panel.innerHTML = `<p class="slot-empty">${cfg.hours?.[d.key] ? "No classes on this day. Open gym runs during opening hours." : `We're closed on ${DAY_NAME[d.key]}s.`}</p>`;
+            return;
+          }
+          const { min } = clock();
+          let nextMarked = false;
+          panel.innerHTML =
+            '<ol class="slots">' +
+            slots
+              .map((s) => {
+                const p = progById(s.program);
+                const start = toMin(s.time),
+                  end = start + (Number(p.minutes) || 60);
+                let state = "",
+                  meta = `${p.minutes} min`;
+                if (dayIndex === 0) {
+                  if (end <= min) {
+                    state = "is-past";
+                    meta = "Finished";
+                  } else if (start <= min) {
+                    state = "is-live";
+                    meta = "On now";
+                  } else if (!nextMarked) {
+                    nextMarked = true;
+                    state = "is-next";
+                    meta = `Starts in ${humanMins(start - min)}`;
+                  }
+                }
+                return `<li class="slot ${state}"><span class="slot-time">${esc(fmtTime(s.time))}</span>${plateFace(p.intensity, 32)}<span class="slot-main"><span class="slot-prog">${esc(p.name)}</span><span class="slot-coach">with ${esc(s.coach)}</span></span><span class="slot-meta">${esc(meta)}</span></li>`;
+              })
+              .join("") +
+            "</ol>";
+          if (animate && !reduceMotion) {
+            $$(".slot", panel).forEach((el, i) =>
+              el.animate(
+                [
+                  { opacity: 0, transform: "translateY(10px)" },
+                  { opacity: getComputedStyle(el).opacity, transform: "none" },
+                ],
+                {
+                  duration: 320,
+                  delay: i * 40,
+                  easing: "cubic-bezier(.2,.8,.2,1)",
+                  fill: "backwards",
+                },
+              ),
+            );
+          }
+        }
+        function renderNextLine() {
+          const el = $("#tt-next");
+          const hit = findNext();
+          if (!hit) {
+            el.textContent = "";
+            return;
+          }
+          const p = progById(hit.slot.program);
+          el.textContent = `Next class: ${p.name} with ${hit.slot.coach}, ${hit.n === 0 ? "in " + humanMins(hit.wait) : whenText(hit)}.`;
+        }
+
+        /* ---------- Coaches ---------- */
+        function renderCoaches() {
+          const bgs = ["red", "blue", "yellow", "green"];
+          $("#coach-list").innerHTML = (cfg.coaches || [])
+            .map(
+              (c, i) => `
+      <li class="coach">
+        <div class="coach-photo bg-${bgs[i % bgs.length]}">${
+          c.photo
+            ? `<img src="${esc(c.photo)}" alt="" loading="lazy">`
+            : `<span class="coach-initials" aria-hidden="true">${esc(initials(c.name))}</span>`
+        }</div>
+        <h3>${esc(c.name)}</h3>
+        <p class="coach-role">${esc(c.role)}</p>
+        <p class="coach-bio">${esc(c.bio)}</p>
+      </li>`,
+            )
+            .join("");
+        }
+
+        /* ---------- Membership ---------- */
+        let period = "monthly";
+        function renderPlans() {
+          const plans = cfg.plans || [];
+          const ref = plans.find((p) => p.highlight) || plans[0];
+          if (ref && ref.monthly && ref.yearly) {
+            const months = Math.round(
+              (ref.monthly * 12 - ref.yearly) / ref.monthly,
+            );
+            $("#save-note").textContent =
+              months >= 1 ? `${months} month${months > 1 ? "s" : ""} free` : "";
+          }
+          $("#plan-list").innerHTML = plans
+            .map(
+              (p) => `
+      <article class="plan${p.highlight ? " is-featured" : ""}">
+        <p class="plan-badge">${esc(p.badge || "")}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="plan-price"><span class="cur">${esc(cfg.gym.currency)}</span><span class="amt" data-m="${Number(p.monthly) || 0}" data-y="${Number(p.yearly) || 0}">${money(p.monthly || 0)}</span></p>
+        <p class="plan-per">per month</p>
+        <ul class="plan-list">${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        <a class="btn ${p.highlight ? "btn-yellow" : "btn-line"}" href="#free-session" data-plan="${esc(p.name)}">Choose ${esc(p.name)}</a>
+      </article>`,
+            )
+            .join("");
+          $("#billing").addEventListener("click", (e) => {
+            const b = e.target.closest("[data-period]");
+            if (b && b.dataset.period !== period)
+              setPeriod(b.dataset.period, true);
+          });
+          $("#plan-list").addEventListener("click", (e) => {
+            const a = e.target.closest("[data-plan]");
+            if (!a) return;
+            $("#fs-plan").value = `${a.dataset.plan} (${period})`;
+            const note = $("#fs-plan-note");
+            note.textContent = `You chose ${a.dataset.plan}, billed ${period}. We'll set it up after your free session.`;
+            note.hidden = false;
+          });
+        }
+        function movePill(animate) {
+          const active = $(`#billing [data-period="${period}"]`),
+            pill = $("#billing .billing-pill");
+          if (active && pill)
+            place(pill, active.offsetLeft, active.offsetWidth, animate);
+        }
+        function setPeriod(next, animate) {
+          period = next;
+          $$("#billing [data-period]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.period === next)),
+          );
+          movePill(animate);
+          $$("#plan-list .amt").forEach((el) => {
+            const to = Number(next === "yearly" ? el.dataset.y : el.dataset.m);
+            const from = Number(el.dataset.shown || el.dataset.m);
+            el.dataset.shown = to;
+            tween(el, from, to, animate ? 520 : 0, (v) => {
+              el.textContent = money(v);
+            });
+          });
+          $$("#plan-list .plan-per").forEach((el) => {
+            el.textContent =
+              next === "yearly" ? "per year, paid upfront" : "per month";
+          });
+        }
+
+        /* ---------- Free session form ---------- */
+        function initForm() {
+          const form = $("#fs-form");
+          $("#fs-program").innerHTML =
+            (cfg.programs || [])
+              .map(
+                (p) => `<option value="${esc(p.name)}">${esc(p.name)}</option>`,
+              )
+              .join("") +
+            '<option value="Not sure yet">Not sure yet, help me choose</option>';
+          const check = (name, ok, msg) => {
+            form.elements[name].setAttribute("aria-invalid", String(!ok));
+            $("#err-" + name).textContent = ok ? "" : msg;
+            return ok;
+          };
+          form.addEventListener("input", (e) => {
+            if (e.target.getAttribute("aria-invalid") === "true") {
+              e.target.removeAttribute("aria-invalid");
+              const err = $("#err-" + e.target.name);
+              if (err) err.textContent = "";
+            }
+          });
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(form));
+            const okName = check(
+              "name",
+              data.name.trim().length > 1,
+              "Enter your name so your coach knows who to ask for.",
+            );
+            const okPhone = check(
+              "phone",
+              data.phone.replace(/\D/g, "").length >= 7,
+              "Enter a phone number we can call you back on.",
+            );
+            if (!okName || !okPhone) {
+              form.querySelector('[aria-invalid="true"]').focus();
+              return;
+            }
+            const btn = $(".fs-submit", form);
+            btn.disabled = true;
+            btn.textContent = "Sending…";
+            $("#fs-error").textContent = "";
+            try {
+              const endpoint = cfg.freeSession?.endpoint;
+              if (endpoint) {
+                const res = await fetch(endpoint, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    ...data,
+                    gym: cfg.gym.name,
+                    sentAt: new Date().toISOString(),
+                  }),
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+              } else {
+                await sleep(700); // Demo mode: no endpoint set in the config.
+              }
+              const what =
+                data.program === "Not sure yet"
+                  ? "first session"
+                  : `${data.program} session`;
+              $("#fs-done-text").textContent =
+                `We'll call ${data.phone.trim()} within one working day to book your ${what}.`;
+              form.hidden = true;
+              const done = $("#fs-done");
+              done.hidden = false;
+              done.focus();
+              if (!reduceMotion) {
+                $(".done-plate", done).animate(
+                  [
+                    {
+                      transform: "translateX(-140px) rotate(-300deg)",
+                      opacity: 0,
+                    },
+                    { transform: "translateX(0) rotate(0deg)", opacity: 1 },
+                  ],
+                  { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" },
+                );
+              }
+            } catch (err) {
+              $("#fs-error").textContent = fill(
+                "That didn't send. Check your connection and try again, or call us on {contact.phone}.",
+              );
+            } finally {
+              btn.disabled = false;
+              btn.textContent = fill(cfg.freeSession.button);
+            }
+          });
+          $("#fs-again").addEventListener("click", () => {
+            form.reset();
+            $("#fs-plan-note").hidden = true;
+            $("#fs-done").hidden = true;
+            form.hidden = false;
+            $("#fs-name").focus();
+          });
+        }
+
+        /* ---------- Visit + footer ---------- */
+        function renderVisit() {
+          $("#address").innerHTML = (cfg.contact.addressLines || [])
+            .map(esc)
+            .join("<br>");
+          const frame = $("#map-frame");
+          frame.title = `Map showing ${cfg.gym.name}`;
+          frame.src = cfg.links.mapEmbed;
+          const { day } = clock();
+          $("#hours").innerHTML =
+            "<tbody>" +
+            DAYS.map((d) => {
+              const h = cfg.hours?.[d],
+                today = d === day;
+              return `<tr${today ? ' class="is-today"' : ""}><th scope="row">${DAY_NAME[d]}${today ? ' <span class="today-tag">Today</span>' : ""}</th><td>${h ? `${fmtTime(h[0])} – ${fmtTime(h[1])}` : "Closed"}</td></tr>`;
+            }).join("") +
+            "</tbody>";
+          const names = {
+            instagram: "Instagram",
+            facebook: "Facebook",
+            youtube: "YouTube",
+            x: "X",
+            linkedin: "LinkedIn",
+          };
+          $("#socials").innerHTML = Object.entries(cfg.social || {})
+            .filter(([, u]) => u)
+            .map(
+              ([k, u]) =>
+                `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(names[k] || k)}</a></li>`,
+            )
+            .join("");
+        }
+
+        function initHeader() {
+          const header = $(".site-header"),
+            btn = $(".menu-btn");
+          btn.addEventListener("click", () => {
+            const open = header.classList.toggle("nav-open");
+            btn.setAttribute("aria-expanded", String(open));
+          });
+          $$("#nav a").forEach((a) =>
+            a.addEventListener("click", () => {
+              header.classList.remove("nav-open");
+              btn.setAttribute("aria-expanded", "false");
+            }),
+          );
+          const onScroll = () =>
+            header.classList.toggle("is-scrolled", scrollY > 8);
+          addEventListener("scroll", onScroll, { passive: true });
+          onScroll();
+          addEventListener("resize", () => {
+            moveTabIndicator(false);
+            movePill(false);
+          });
+        }
+
+        /* ---------- Boot ---------- */
+        async function init() {
+          try {
+            cfg = derive(await loadConfig());
+            applyTheme();
+            renderBrand();
+            bindText();
+            renderHero();
+            renderStatus();
+            renderPrograms();
+            renderProgramNext();
+            buildDays();
+            renderTabs();
+            renderNextLine();
+            renderCoaches();
+            renderPlans();
+            initForm();
+            renderVisit();
+            initHeader();
+            Bar.init();
+            if (document.fonts)
+              await Promise.race([document.fonts.ready, sleep(1200)]);
+          } catch (err) {
+            console.error("[site] Render error:", err);
+          } finally {
+            document.body.classList.remove("is-loading");
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                document.body.classList.add("is-ready");
+                selectDay(0, false);
+                setPeriod("monthly", false);
+                Bar.load(reduceMotion ? 0 : 650);
+              }),
+            );
+          }
+          setInterval(() => {
+            renderStatus();
+            renderNextLine();
+            renderProgramNext();
+            if (dayIndex === 0) renderSlots(false);
+          }, 30000);
+        }
+        init();
+      })();
+    </script>
+  </body>
+</html>

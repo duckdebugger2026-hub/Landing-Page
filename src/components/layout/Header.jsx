@@ -11,11 +11,11 @@ import { useScrolled } from "@/hooks/useScrolled"
 import { navLinks, whatsappLink } from "@/data/site"
 import { cn } from "@/lib/utils"
 
-const sectionIds = navLinks.map((link) => link.href.slice(1))
-
-export default function Header() {
+// `links` lets other pages (like /gyms) show their own section links.
+export default function Header({ links = navLinks }) {
   const [open, setOpen] = useState(false)
   const scrolled = useScrolled()
+  const sectionIds = links.map((link) => link.href.slice(1))
   const active = useActiveSection(sectionIds)
   const progressRef = useScrollProgress()
 
@@ -31,7 +31,7 @@ export default function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm text-muted-foreground">
-            {navLinks.map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -94,7 +94,7 @@ export default function Header() {
               <SheetTitle className="text-xl font-semibold tracking-tight">Menu</SheetTitle>
               <nav aria-label="Mobile" className="mt-4">
                 <ul className="flex flex-col">
-                  {navLinks.map((link) => (
+                  {links.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}

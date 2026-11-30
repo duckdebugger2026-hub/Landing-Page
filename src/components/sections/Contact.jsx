@@ -18,16 +18,20 @@ import { Eyebrow } from "./SectionHeading"
 import { instagramLink, packages, site, whatsappLink } from "@/data/site"
 import { Em, Mark } from "@/components/common/Type"
 
-const packageItems = [
-  ...packages.map((p) => ({ value: p.name, label: `${p.name} – ${p.price}` })),
+const toItems = (list) => list.map((p) => ({ value: p.name, label: `${p.name} – ${p.from ? "from " : ""}${p.price}` }))
+const defaultItems = [
+  ...toItems(packages),
   { value: "Custom estimate", label: "Custom estimate" },
   { value: "Not sure yet", label: "Not sure yet" },
 ]
+const defaultTitle = <>Tell us about <Em>your business</Em></>
 
 const fieldClass = "h-10 bg-surface"
 
-export default function Contact() {
-  const [pkg, setPkg] = useState("Business")
+// Other pages (like /gyms) pass their own packages, default choice and heading.
+export default function Contact({ packageList, defaultPackage = "Business", title = defaultTitle }) {
+  const packageItems = packageList ? [...toItems(packageList), { value: "Not sure yet", label: "Not sure yet" }] : defaultItems
+  const [pkg, setPkg] = useState(defaultPackage)
   const [message, setMessage] = useState("")
   const [sending, setSending] = useState(false)
 
@@ -91,7 +95,7 @@ export default function Contact() {
       const json = await res.json().catch(() => ({ ok: res.ok }))
       if (!res.ok || json.ok === false) throw new Error("Request failed")
       form.reset()
-      setPkg("Business")
+      setPkg(defaultPackage)
       setMessage("")
       toast.success("Enquiry sent", {
         description: "Thank you! We'll reply on WhatsApp within 24 hours.",
@@ -111,7 +115,7 @@ export default function Contact() {
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 md:grid-cols-[1fr_1.15fr] md:gap-14">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
-          <h2 className="mt-4 text-[2rem] leading-[1.08] text-ink sm:text-[2.9rem]">Tell us about <Em>your business</Em></h2>
+          <h2 className="mt-4 text-[2rem] leading-[1.08] text-ink sm:text-[2.9rem]">{title}</h2>
           <p className="mt-4 max-w-md text-muted-foreground">
             Share a few details and we will send <Mark>a free quote and a homepage idea</Mark>. Prefer to talk?
             Message us on WhatsApp.

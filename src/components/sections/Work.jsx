@@ -1,4 +1,5 @@
 import { useRef, useState } from "react"
+import { Link } from "react-router"
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import BrowserMockup from "@/components/common/BrowserMockup"
 import PhoneMockup from "@/components/common/PhoneMockup"
@@ -233,6 +234,23 @@ export default function Work() {
             </div>
           </div>
         </div>
+      </Reveal>
+      <Reveal delay={100} className="mx-auto mt-8 max-w-6xl">
+        <Link
+          to="/gyms"
+          className="group flex flex-col gap-2 rounded-2xl border border-border bg-surface px-6 py-5 shadow-sm transition hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>
+            <span className="font-mono text-[11px] tracking-[0.16em] text-highlight uppercase">New · For gyms</span>
+            <span className="mt-1 block font-medium text-ink">
+              Class booking, an animated exercise coach and a diet calculator, in one gym website
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-ink">
+            See the gym demo
+            <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </Reveal>
     </section>
   )

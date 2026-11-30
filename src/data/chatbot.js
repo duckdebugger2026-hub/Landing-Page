@@ -10,6 +10,7 @@
 //   quick    suggested replies shown as chips
 
 import { businessTypes, sizes } from "@/data/estimator"
+import { gymPackages } from "@/data/gym"
 import { faqs, packages, site, steps } from "@/data/site"
 import { studioStatus } from "@/lib/studioHours"
 
@@ -34,6 +35,17 @@ function packageFor(index, intro) {
 }
 
 export const topics = [
+  {
+    id: "gym",
+    words: ["gym", "gyms", "fitness", "crossfit", "workout", "trainer", "personal training", "yoga studio", "class booking", "gym website", "my gym", "fitness studio"],
+    reply: () => ({
+      text: "Gyms get their own packages, with class booking and an animated exercise library:",
+      list: gymPackages.map((p) => `${p.name}: ${p.from ? "from " : ""}${p.price} · ${p.blurb.toLowerCase().replace(/\.$/, "")}`),
+      after: "One-time prices. You can click around a working gym demo on the gyms page.",
+      actions: [{ label: "See the gym page", type: "link", value: `${import.meta.env.BASE_URL}gyms` }],
+      quick: ["Get a quote", "Talk to a human"],
+    }),
+  },
   {
     id: "greeting",
     words: ["hi", "hii", "hello", "hey", "namaste", "hola", "good morning", "good afternoon", "good evening"],

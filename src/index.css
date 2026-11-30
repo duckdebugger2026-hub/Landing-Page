@@ -562,3 +562,119 @@
     transform: none;
   }
 }
+
+/* Animated coach (src/lib/exerciseFigure.js), used on the gyms page */
+.fig line {
+  fill: none;
+  stroke-linecap: round;
+}
+.fig path {
+  stroke: #0b1126;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.fig .ol path {
+  stroke-width: 2.2;
+}
+.fig .nf path {
+  stroke: none;
+}
+.fig .shade {
+  fill: rgba(11, 17, 38, 0.16);
+  stroke: none;
+}
+.fig .skin {
+  fill: #d49b70;
+}
+.fig .ear {
+  fill: #b97f55;
+}
+.fig .shirt {
+  fill: #f5c518;
+}
+.fig .shorts {
+  fill: #3f62d4;
+}
+.fig .shoe {
+  fill: #f4f5f7;
+}
+.fig .sole {
+  fill: none;
+  stroke: #8e97aa;
+  stroke-linecap: round;
+}
+.fig .hair {
+  fill: #2a1c14;
+}
+.fig .eye {
+  fill: #1d140f;
+}
+.fig .brow {
+  stroke: #2a1c14;
+}
+/* Far-side limbs sit in shade */
+.fig .far .skin {
+  fill: #a87650;
+}
+.fig .far .shirt {
+  fill: #c29b0e;
+}
+.fig .far .shorts {
+  fill: #2d4799;
+}
+.fig .far .shoe {
+  fill: #b8bdc8;
+}
+.fig .pl {
+  fill: #e0322b;
+  stroke: #8e1712;
+  stroke-width: 2;
+}
+.fig .pl-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+}
+.fig .pl-in {
+  fill: #b5231d;
+}
+.fig .hub {
+  fill: #d7dce4;
+}
+.fig .db {
+  fill: #2f3647;
+  stroke: #c9cfd9;
+  stroke-width: 2;
+}
+.fig .kb {
+  fill: #c9cfd9;
+  stroke: #8d95a5;
+}
+.fig .kb-h {
+  fill: none;
+  stroke: #c9cfd9;
+}
+.fig .bench {
+  fill: #b5231d;
+  stroke: #0b1126;
+  stroke-width: 1;
+}
+.fig .bench-frame {
+  fill: #4a5578;
+}
+.fig .bench-leg,
+.fig .post {
+  stroke: #4a5578;
+}
+.fig .bar {
+  stroke: #c9cfd9;
+}
+.fig .mat {
+  fill: #3a4568;
+}
+.fig .floor-line {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+.fig .shadow {
+  fill: rgba(0, 0, 0, 0.35);
+}

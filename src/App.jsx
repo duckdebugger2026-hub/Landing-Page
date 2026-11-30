@@ -3,7 +3,8 @@ import { Route, Routes, useLocation } from 'react-router'
 import { Toaster } from '@/components/ui/sonner'
 import { useTheme } from '@/hooks/useTheme'
 import Home from '@/pages/Home'
-// Legal pages are rarely visited, so they load on demand.
+// Legal pages and the gyms page load on demand.
+const Gyms = lazy(() => import('@/pages/Gyms'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Refunds = lazy(() => import('@/pages/Refunds'))
 const Terms = lazy(() => import('@/pages/Terms'))
@@ -27,6 +28,7 @@ export default function App() {
       <Suspense>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/gyms" element={<Gyms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/refunds" element={<Refunds />} />

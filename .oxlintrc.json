@@ -12,5 +12,8 @@
         "allowConstantExport": true
       }
     ]
-  }
+  },
+  "ignorePatterns": [
+    "public/demos/**"
+  ]
 }
