@@ -834,6 +834,264 @@
         color: rgba(255, 255, 255, 0.75);
       }
 
+      /* Gallery */
+      .dark .lede {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .gal-filters {
+        display: flex;
+        gap: 8px;
+        margin-top: clamp(32px, 4vw, 48px);
+        padding-bottom: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .gal-filters::-webkit-scrollbar {
+        display: none;
+      }
+      .gal-filter {
+        flex: none;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .gal-filter:hover {
+        border-color: #fff;
+      }
+      .gal-filter[aria-pressed="true"] {
+        border-color: var(--yellow);
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .gal-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(150px, 17vw, 240px);
+        grid-auto-flow: dense;
+        gap: clamp(8px, 1vw, 14px);
+        margin-top: 20px;
+      }
+      .gal-item {
+        min-width: 0;
+      }
+      .gal-item.is-big {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .gal-item.is-wide {
+        grid-column: span 2;
+      }
+      .gal-item.is-full {
+        grid-column: 1 / -1;
+        grid-row: span 2;
+      }
+      .gal-item.is-in {
+        animation: gal-in 0.5s var(--ease) both;
+      }
+      @keyframes gal-in {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      .gal-btn {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        text-align: left;
+      }
+      .gal-btn img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease);
+      }
+      .gal-btn:hover img,
+      .gal-btn:focus-visible img {
+        transform: scale(1.05);
+      }
+      .gal-btn::after {
+        content: "";
+        position: absolute;
+        inset: 40% 0 0;
+        background: linear-gradient(transparent, rgba(14, 22, 48, 0.88));
+        pointer-events: none;
+      }
+      .gal-cap {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 12px;
+        z-index: 1;
+        display: grid;
+        gap: 4px;
+      }
+      .gal-cap b {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(20px, 1.8vw, 30px);
+        line-height: 1;
+      }
+      .gal-cap span {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .gal-zoom {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(14, 22, 48, 0.65);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .gal-btn:hover .gal-zoom,
+      .gal-btn:focus-visible .gal-zoom {
+        opacity: 1;
+      }
+
+      /* Photo viewer */
+      html:has(.lb[open]) {
+        overflow: hidden;
+      }
+      .lb {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: rgba(8, 12, 28, 0.95);
+        color: #fff;
+      }
+      .lb[open] {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        animation: lb-in 0.25s ease;
+      }
+      .lb::backdrop {
+        background: transparent;
+      }
+      @keyframes lb-in {
+        from {
+          opacity: 0;
+        }
+      }
+      .lb-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px var(--pad);
+      }
+      .lb-count {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .lb-close,
+      .lb-nav {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        transition:
+          background-color 0.15s,
+          color 0.15s;
+      }
+      .lb-close:hover,
+      .lb-nav:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      .lb-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        padding: 0 calc(var(--pad) + 56px);
+        touch-action: pan-y;
+      }
+      .lb-stage img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 6px;
+      }
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(14, 22, 48, 0.6);
+      }
+      .lb-prev {
+        left: calc(var(--pad) / 2);
+      }
+      .lb-next {
+        right: calc(var(--pad) / 2);
+      }
+      .lb-cap {
+        padding: 16px var(--pad) 28px;
+        text-align: center;
+      }
+      .lb-cap b {
+        display: block;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1;
+      }
+      .lb-cap span {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      @media (max-width: 1024px) {
+        .gal-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-rows: clamp(130px, 34vw, 240px);
+        }
+      }
+      @media (max-width: 700px) {
+        .gal-zoom {
+          display: none;
+        }
+        .lb-stage {
+          padding: 0 12px;
+        }
+        .lb-nav {
+          width: 42px;
+          height: 42px;
+        }
+        .lb-prev {
+          left: 18px;
+        }
+        .lb-next {
+          right: 18px;
+        }
+      }
+
       /* Coaches */
       .coaches {
         display: grid;
@@ -1809,6 +2067,50 @@
         </div>
       </section>
 
+      <section class="sec sec-ink dark" id="gallery">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 data-text="sections.galleryTitle"></h2>
+            <p class="lede" data-text="sections.galleryIntro"></p>
+          </div>
+          <div
+            class="gal-filters"
+            id="gal-filters"
+            role="group"
+            aria-label="Show photos of one area"
+          ></div>
+          <ul class="gal-grid" id="gal-grid"></ul>
+        </div>
+      </section>
+
+      <dialog class="lb" id="lightbox" aria-label="Photo viewer">
+        <div class="lb-top">
+          <p class="lb-count" id="lb-count" aria-live="polite"></p>
+          <button class="lb-close" type="button" data-lb-close aria-label="Close photo viewer">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+        </div>
+        <div class="lb-stage" id="lb-stage">
+          <button class="lb-nav lb-prev" type="button" data-lb-step="-1" aria-label="Previous photo">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+          <img id="lb-img" alt="" />
+          <button class="lb-nav lb-next" type="button" data-lb-step="1" aria-label="Next photo">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+        </div>
+        <div class="lb-cap">
+          <b id="lb-title"></b>
+          <span id="lb-area"></span>
+        </div>
+      </dialog>
+
       <section class="sec sec-white" id="membership">
         <div class="wrap">
           <div class="sec-head">
@@ -2643,6 +2945,145 @@
             .join("");
         }
 
+        /* ---------- Gallery ---------- */
+        // Photos come from cfg.gallery: { src, alt, caption, area }.
+        // The grid is a mosaic: one big tile, plus wide tiles to fill the rows.
+        const Gallery = (() => {
+          let items = [],
+            shown = [],
+            area = "All",
+            current = 0;
+          const lb = $("#lightbox");
+          const isUnsplash = (src) => /images\.unsplash\.com/.test(src);
+          const sized = (src, w) =>
+            isUnsplash(src)
+              ? `${src.split("?")[0]}?w=${w}&q=72&auto=format&fit=crop`
+              : src;
+          const srcset = (src) =>
+            isUnsplash(src)
+              ? [480, 800, 1200].map((w) => `${sized(src, w)} ${w}w`).join(", ")
+              : "";
+
+          // Tile sizes for n photos on a 4-column grid, with no gaps left over.
+          function spans(n) {
+            if (n === 1) return ["is-full"];
+            if (n === 2) return ["is-big", "is-big"];
+            const out = Array(n).fill("");
+            out[0] = "is-big";
+            let widen = (4 - ((4 + n - 1) % 4)) % 4;
+            for (let i = n - 1; widen > 0 && i > 0; i--, widen--)
+              out[i] = "is-wide";
+            return out;
+          }
+
+          function render(animate) {
+            shown = area === "All" ? items : items.filter((g) => g.area === area);
+            const size = spans(shown.length);
+            $("#gal-grid").innerHTML = shown
+              .map((g, i) => {
+                const set = srcset(g.src);
+                return `<li class="gal-item ${size[i]}${animate ? " is-in" : ""}" style="animation-delay:${i * 50}ms">
+        <button type="button" class="gal-btn" data-gal="${i}" aria-label="View larger: ${esc(g.caption || g.alt)}">
+          <img src="${esc(sized(g.src, 800))}"${set ? ` srcset="${esc(set)}" sizes="(max-width: 1024px) 50vw, 25vw"` : ""} alt="" loading="lazy" decoding="async">
+          <span class="gal-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 2h4v4M6 14H2v-4M14 2L9 7M2 14l5-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span>
+          <span class="gal-cap"><b>${esc(g.caption)}</b>${g.area && g.area !== g.caption ? `<span>${esc(g.area)}</span>` : ""}</span>
+        </button>
+      </li>`;
+              })
+              .join("");
+          }
+
+          function show(i) {
+            current = (i + shown.length) % shown.length;
+            const g = shown[current];
+            const img = $("#lb-img");
+            img.src = sized(g.src, 1600);
+            img.alt = g.alt || g.caption || "";
+            $("#lb-title").textContent = g.caption || "";
+            $("#lb-area").textContent = g.area && g.area !== g.caption ? g.area : "";
+            $("#lb-count").textContent = `${current + 1} of ${shown.length}`;
+            $$(".lb-nav", lb).forEach((b) => (b.hidden = shown.length < 2));
+            // Warm up the neighbours so arrowing through feels instant.
+            [1, -1].forEach((d) => {
+              const n = shown[(current + d + shown.length) % shown.length];
+              if (n) new Image().src = sized(n.src, 1600);
+            });
+          }
+
+          function init() {
+            items = (cfg.gallery || []).filter((g) => g && g.src);
+            if (!items.length) {
+              $("#gallery").hidden = true;
+              return;
+            }
+            const areas = ["All", ...new Set(items.map((g) => g.area).filter(Boolean))];
+            const filters = $("#gal-filters");
+            filters.hidden = areas.length < 3;
+            filters.innerHTML = areas
+              .map(
+                (a) =>
+                  `<button type="button" class="gal-filter" data-area="${esc(a)}" aria-pressed="${a === "All"}">${a === "All" ? "All areas" : esc(a)}</button>`,
+              )
+              .join("");
+            filters.addEventListener("click", (e) => {
+              const b = e.target.closest("[data-area]");
+              if (!b || b.dataset.area === area) return;
+              area = b.dataset.area;
+              $$(".gal-filter", filters).forEach((x) =>
+                x.setAttribute("aria-pressed", String(x === b)),
+              );
+              render(!reduceMotion);
+            });
+            $("#gal-grid").addEventListener("click", (e) => {
+              const b = e.target.closest("[data-gal]");
+              if (!b) return;
+              show(Number(b.dataset.gal));
+              lb.showModal();
+            });
+            let swiped = false;
+            lb.addEventListener("click", (e) => {
+              if (swiped) {
+                swiped = false; // the end of a swipe, not a tap
+                return;
+              }
+              const s = e.target.closest("[data-lb-step]");
+              if (s) show(current + Number(s.dataset.lbStep));
+              else if (
+                e.target.closest("[data-lb-close]") ||
+                e.target === lb ||
+                e.target.id === "lb-stage"
+              )
+                lb.close();
+            });
+            lb.addEventListener("keydown", (e) => {
+              if (e.key === "ArrowRight") show(current + 1);
+              if (e.key === "ArrowLeft") show(current - 1);
+            });
+            lb.addEventListener("close", () => {
+              const b = $(`[data-gal="${current}"]`);
+              if (b) b.focus({ preventScroll: true });
+            });
+            // Swipe left or right on phones.
+            let x0 = null;
+            const stage = $("#lb-stage");
+            stage.addEventListener("pointerdown", (e) => {
+              x0 = e.clientX;
+              swiped = false;
+            });
+            stage.addEventListener("pointerup", (e) => {
+              if (x0 === null) return;
+              const dx = e.clientX - x0;
+              x0 = null;
+              if (Math.abs(dx) > 50) {
+                swiped = true;
+                show(current + (dx < 0 ? 1 : -1));
+              }
+            });
+            render(false);
+          }
+          return { init };
+        })();
+
         /* ---------- Membership ---------- */
         let period = "monthly";
         function renderPlans() {
@@ -2878,6 +3319,7 @@
             renderTabs();
             renderNextLine();
             renderCoaches();
+            Gallery.init();
             renderPlans();
             initForm();
             renderVisit();

@@ -58,6 +58,9 @@ window.SITE_CONFIG = {
     coachesTitle: "Your coaches",
     coachesIntro:
       "Classes are capped at eight people, so the coach running yours learns your name, your lifts and which knee to keep an eye on.",
+    galleryTitle: "Take a look around",
+    galleryIntro:
+      "Racks you never queue for, a quiet studio for mobility work and changing rooms with lockers for every member.",
     membershipTitle: "Membership",
     membershipIntro:
       "No joining fee. Pause for up to eight weeks a year when work or travel gets in the way.",
@@ -206,6 +209,59 @@ window.SITE_CONFIG = {
       role: "Mobility",
       bio: "Yoga teacher turned strength coach. Runs the lunchtime and weekend sessions.",
       photo: "",
+    },
+  ],
+  // Gallery photos. `area` groups them into the filter buttons; leave the list
+  // empty to hide the section. These demo photos are free Unsplash images
+  // (unsplash.com/license); swap in the gym's own photos before going live.
+  gallery: [
+    {
+      src: "https://images.unsplash.com/photo-1689877020200-403d8542d95d",
+      alt: "The main training floor with racks, benches and machines",
+      caption: "The main floor",
+      area: "Strength",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1784798228092-659924b1a15b",
+      alt: "Power racks loaded with barbells and plates",
+      caption: "Power racks",
+      area: "Strength",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1586066626871-9e697071bda6",
+      alt: "A rack of black and silver dumbbells",
+      caption: "Dumbbell racks",
+      area: "Free weights",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1771270786606-f5a0e57db762",
+      alt: "Gym rings, ropes and bands hanging on a wooden wall",
+      caption: "Mobility kit",
+      area: "Studio",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1597076537061-a6b58163aa45",
+      alt: "Rows of kettlebells on a rack",
+      caption: "Kettlebell wall",
+      area: "Free weights",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1761971975651-4fdd4abc200f",
+      alt: "A bright studio with yoga mats and exercise balls",
+      caption: "Mobility studio",
+      area: "Studio",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1781274326569-7120016a6c7e",
+      alt: "Changing room with dark lockers and wooden benches",
+      caption: "Changing rooms",
+      area: "Changing rooms",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1765728617805-b9f22d64e5b3",
+      alt: "A row of treadmills and bikes on the cardio deck",
+      caption: "Cardio deck",
+      area: "Cardio",
     },
   ],
   plans: [
